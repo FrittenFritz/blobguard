@@ -2568,12 +2568,21 @@
       }
       /* Layer markers in all common slicer spellings.
          Bambu/Orca: ; CHANGE_LAYER · Prusa: ;LAYER_CHANGE ·
-         Cura: ;LAYER:0 · S3D: ; layer 1, Z = 0.2 · etc. */
+         Cura: ;LAYER:0 · S3D: ; layer 1, Z = 0.2 · etc.
+         Deliberately NOT a marker: "; layer #N" — that is the
+         Bambu/Orca prime-tower annotation inside a CP EMPTY GRID
+         section, naming the NEXT layer while the current one is
+         still printing (211 of them in a 208-layer file, one or
+         two per tower layer). Counting it invented a phantom
+         layer in every tower layer (208 declared, 328 detected).
+         Callers additionally ignore numbered markers entirely
+         when the file has CHANGE_LAYER/LAYER_CHANGE markers:
+         one marker system wins, like M73 L already did. */
       function detectLayerMarker(comment){
         var c = String(comment).replace(/^\s+/, "").replace(/\r$/, "");
         if (/^(change_layer|layer_change|change layer|layer change)\b/i.test(c))
           return { type: "change", num: null };
-        var m = c.match(/^layer\s*[:#=]\s*(\d+)\b/i) ||
+        var m = c.match(/^layer\s*[:=]\s*(\d+)\b/i) ||
                 c.match(/^layer\s+(\d+)\b/i);
         if (m) return { type: "numbered", num: parseInt(m[1], 10) };
         return null;
@@ -2640,15 +2649,17 @@
         var nonTowerExtruded = { 0:false, 1:false };
         /* Dual-nozzle files emit one CHANGE_LAYER section per nozzle
            for the same physical layer. The parser merges those
-           sections (same Z_HEIGHT / M73 L / numbered marker, or
-           first extrusion at the previous layer's height), so the
-           inserter must count the same way or every beforeLayer
-           number would land in the wrong section. A section's
+           sections (Z_HEIGHT / M73 L / numbered marker not above
+           the previous layer's, or first extrusion at or below its
+           height without a higher identity), so the inserter must
+           count the same way or every beforeLayer number would land
+           in the wrong section. A section's
            identity is only known from the lines AFTER its marker,
            hence this pre-scan: sectionRepeat[lineIndex] marks
            markers that continue the previous physical layer. */
         var sectionRepeat = {};
         var hasCommentMarkers = false;
+        var hasChangeMarkers = false;
         (function scanSections(){
           var sections = [], cur = null;
           var scanInConfig = false, scanPastEnd = false;
@@ -2675,8 +2686,8 @@
             if (!scanInConfig && !scanPastEnd){
               var smarker = detectLayerMarker(scomment);
               if (smarker){
-                cur = { line: li, num: smarker.num, zHeight: null,
-                        m73: null, firstZ: null };
+                cur = { line: li, type: smarker.type, num: smarker.num,
+                        zHeight: null, m73: null, firstZ: null };
                 sections.push(cur);
               } else if (cur){
                 if (cur.zHeight == null){
@@ -2721,25 +2732,53 @@
               if (s92z) scanPosZ = parseFloat(s92z[1]);
             }
           }
+          /* CHANGE_LAYER/LAYER_CHANGE is the authoritative marker
+             system when present (same rule as the parser): numbered
+             comments inside such a file are annotations, not layer
+             starts, so their sections are dropped here and ignored
+             in the main loop below. Any identity they collected
+             (Z_HEIGHT / M73 L / first extrusion) belongs to the
+             enclosing change section and is handed back to it. */
+          hasChangeMarkers = sections.some(function(sec){
+            return sec.type === "change";
+          });
+          if (hasChangeMarkers){
+            var kept = [], lastKept = null;
+            sections.forEach(function(sec){
+              if (sec.type === "change"){
+                kept.push(sec); lastKept = sec;
+              } else if (lastKept){
+                if (lastKept.zHeight == null) lastKept.zHeight = sec.zHeight;
+                if (lastKept.m73 == null) lastKept.m73 = sec.m73;
+                if (lastKept.firstZ == null) lastKept.firstZ = sec.firstZ;
+              }
+            });
+            sections = kept;
+          }
           hasCommentMarkers = sections.length > 0;
           var prevSec = null;
           sections.forEach(function(sec){
             var repeat = false;
             if (prevSec){
               if (sec.zHeight != null && prevSec.zHeight != null &&
-                  Math.abs(sec.zHeight - prevSec.zHeight) < 0.001)
+                  sec.zHeight <= prevSec.zHeight + 0.001)
                 repeat = true;
               else if (sec.m73 != null && prevSec.m73 != null &&
-                       sec.m73 === prevSec.m73)
+                       sec.m73 > 0 && sec.m73 <= prevSec.m73)
                 repeat = true;
               else if (sec.num != null && prevSec.num != null &&
-                       sec.num === prevSec.num)
+                       sec.num <= prevSec.num)
                 repeat = true;
-              else if (sec.zHeight == null && sec.num == null &&
-                       sec.firstZ != null){
+              else if (sec.num == null && sec.firstZ != null){
                 var refZ = prevSec.zHeight != null
                   ? prevSec.zHeight : prevSec.firstZ;
-                if (refZ != null && Math.abs(sec.firstZ - refZ) < 0.005)
+                var higherIdentity =
+                  (sec.zHeight != null && refZ != null &&
+                   sec.zHeight > refZ + 0.005) ||
+                  (sec.m73 != null && prevSec.m73 != null &&
+                   sec.m73 > prevSec.m73);
+                if (refZ != null && !higherIdentity &&
+                    sec.firstZ <= refZ + 0.005)
                   repeat = true;
               }
             }
@@ -2831,6 +2870,12 @@
               featureIsPrimeTower = isPrimeTowerFeature(featM[1]);
             }
             var marker = detectLayerMarker(comment);
+            /* Numbered comment in a CHANGE_LAYER file: annotation
+               inside the current layer, not a layer start (parser
+               rule, see scanSections). Ignoring it also keeps the
+               prime-tower feature state for the extrusion after it. */
+            if (marker && marker.type === "numbered" && hasChangeMarkers)
+              marker = null;
             var m73 = trimmed.match(/^M73\b[^;]*\bL(-?[\d.]+)/);
             var newLayer = null;
             if (marker){
@@ -3088,12 +3133,24 @@
         var hasCommentMarkers = markerPatterns.some(function(pat){
           return searchBytes(bytes, pat);
         });
+        /* CHANGE_LAYER/LAYER_CHANGE present: that system alone
+           defines layers. Numbered comments in such a file are
+           annotations inside a layer (e.g. prime-tower sections),
+           never layer starts — counting both double-counted every
+           tower layer (208 declared, 328 detected). Same rule as
+           M73 L below, and insertWipeBlocks applies it too. */
+        var changeMarkerPatterns = ["\n; CHANGE_LAYER", "\n;CHANGE_LAYER",
+          "\n; LAYER_CHANGE", "\n;LAYER_CHANGE",
+          "\n; change_layer", "\n; layer_change"];
+        var hasChangeMarkers = changeMarkerPatterns.some(function(pat){
+          return searchBytes(bytes, pat);
+        });
         var forceZ = !!opts.forceZ;
         var hasM73 = searchBytes(bytes, "M73");
         var hasFeatures = searchBytes(bytes, "FEATURE:") || searchBytes(bytes, ";TYPE:");
         var dbg = { lines: 0, firstLines: [], layerComments: [],
-                    change: 0, numbered: 0, m73: 0, extrudingMoves: 0, maxZ: 0,
-                    mergedSections: 0 };
+                    change: 0, numbered: 0, ignoredNumbered: 0, m73: 0,
+                    extrudingMoves: 0, maxZ: 0, mergedSections: 0 };
         var inConfig = false, lastM73L = null;
 
         var layersArr = [];
@@ -3198,13 +3255,21 @@
         }
 
         /* Dual-nozzle files (e.g. Bambu X2D with main + AUX support)
-           emit one CHANGE_LAYER section per nozzle for the SAME
-           physical layer, so counting markers double-counts layers
-           (419 sections for 208 declared layers). A section belongs
-           to the previous physical layer when its identity matches:
-           same Z_HEIGHT, same M73 L, same numbered marker, or — when
-           the section carries no Z_HEIGHT/numbered identity — first
-           extrusion at the previous layer's height. The tentative
+           can emit one CHANGE_LAYER section per nozzle for the SAME
+           physical layer, so counting markers double-counts layers.
+           (The 419 markers in the 208-layer file that exposed this
+           were 208 CHANGE_LAYER plus 211 prime-tower "; layer #N"
+           annotations — those are no longer markers at all, see
+           detectLayerMarker.) A section belongs
+           to the previous physical layer when its identity does not
+           advance past it: Z_HEIGHT not above the previous layer's
+           (support-interface sections sit at or below the model
+           layer they belong to, not exactly on it), M73 L or a
+           numbered marker not above the previous layer's, or —
+           when the section carries no higher identity — first
+           extrusion at or below the previous layer's height. A new
+           physical layer always sits higher and counts higher, so
+           a non-advancing section cannot be one. The tentative
            layer started at the marker is then folded back into the
            previous layer, summing times and OR-ing tower flags, so
            layer numbers, tower counts and cleaning times all refer
@@ -3283,6 +3348,13 @@
           if (inConfig) return;
           trackerHandleComment(tr, c);
           var marker = detectLayerMarker(c);
+          if (marker && marker.type === "numbered" && hasChangeMarkers){
+            /* Annotation inside the current layer, not a layer
+               start (see hasChangeMarkers). The current layer —
+               including its prime-tower feature state — continues. */
+            dbg.ignoredNumbered++;
+            return;
+          }
           if (marker){
             if (marker.type === "change") dbg.change++; else dbg.numbered++;
             if (!forceZ){
@@ -3291,11 +3363,12 @@
               startLayer(null, null);
               if (marker.num != null && curLayer.markerNum == null)
                 curLayer.markerNum = marker.num;
-              /* Same numbered marker as the previous layer: a second
-                 section of that physical layer, not a new one. */
+              /* Numbered marker not above the previous layer's: a
+                 second section of that physical layer, not a new one. */
               var prevNum = prevPhysicalLayer();
               if (curLayer !== beforeMarker && marker.num != null &&
-                  prevNum && prevNum.markerNum === marker.num)
+                  prevNum && prevNum.markerNum != null &&
+                  marker.num <= prevNum.markerNum)
                 mergeTentativeLayer();
             }
             return;
@@ -3305,14 +3378,18 @@
             if (curLayer && phase === "print"){
               var zDecl = parseFloat(m[1]);
               var prevZDecl = prevPhysicalLayer();
-              /* Same declared height as the previous layer: this
-                 section (the other nozzle) is part of that layer. */
+              /* Declared height not above the previous layer's: this
+                 section (the other nozzle, e.g. a support interface
+                 at or below the model layer) is part of that layer. */
+              var mergedZ = false;
               if (!forceZ && curLayer.zDeclared == null && prevZDecl &&
                   prevZDecl.zDeclared != null &&
-                  Math.abs(zDecl - prevZDecl.zDeclared) < 0.001)
-                mergeTentativeLayer();
+                  zDecl <= prevZDecl.zDeclared + 0.001)
+                mergedZ = mergeTentativeLayer();
               if (curLayer.zDeclared == null) curLayer.zDeclared = zDecl;
-              curLayer.zTop = zDecl;
+              /* A folded section must not move the physical layer's
+                 top to its own (lower or interface) height. */
+              if (!mergedZ) curLayer.zTop = zDecl;
             }
             return;
           }
@@ -3428,18 +3505,27 @@
             usedNozzles[tr.nozzle] = true;
             trackerExtrude(tr);
             if (curLayer && phase === "print"){
-              /* Section without Z_HEIGHT/numbered identity whose
-                 first extrusion sits at the previous layer's height:
-                 the other nozzle's section of that layer. */
+              /* Section whose first extrusion sits at or below the
+                 previous layer's height and which carries no higher
+                 identity (declared height, marker number or M73 L
+                 above the previous layer's): the other nozzle's
+                 section of that layer. A section that declares a
+                 higher layer stays a new layer even if it first
+                 extrudes support material at the old height. */
               var prevFirstZ = prevPhysicalLayer();
               if (!forceZ && hasCommentMarkers && prevFirstZ &&
                   curLayer.firstExtrudeZ == null &&
-                  curLayer.zDeclared == null &&
                   curLayer.markerNum == null &&
                   !(curLayer.path > 0)){
                 var prevZRef = prevFirstZ.zDeclared != null
                   ? prevFirstZ.zDeclared : prevFirstZ.firstExtrudeZ;
-                if (prevZRef != null && Math.abs(nz - prevZRef) < 0.005)
+                var higherIdentity =
+                  (curLayer.zDeclared != null && prevZRef != null &&
+                   curLayer.zDeclared > prevZRef + 0.005) ||
+                  (curLayer.m73L != null && prevFirstZ.m73L != null &&
+                   curLayer.m73L > prevFirstZ.m73L);
+                if (prevZRef != null && !higherIdentity &&
+                    nz <= prevZRef + 0.005)
                   mergeTentativeLayer();
               }
               if (curLayer.firstExtrudeZ == null)
@@ -3554,13 +3640,14 @@
               // M73 L<n> = layer number. Only use as a marker when
               // there are no comment markers (else double-counted).
               // With comment markers it still identifies sections:
-              // a section repeating the previous layer's L is the
-              // other nozzle's part of that physical layer.
+              // a section whose L does not advance past the previous
+              // layer's is the other nozzle's part of that layer.
               if (w73.L != null){
                 var prevM73 = prevPhysicalLayer();
                 if (!forceZ && hasCommentMarkers && phase === "print" &&
                     curLayer && curLayer.m73L == null && prevM73 &&
-                    prevM73.m73L != null && w73.L === prevM73.m73L)
+                    prevM73.m73L != null && w73.L > 0 &&
+                    w73.L <= prevM73.m73L)
                   mergeTentativeLayer();
                 else if (hasCommentMarkers && phase === "print" &&
                          curLayer && curLayer.m73L == null)
@@ -3653,7 +3740,12 @@
             "G-code: " + fmtBytes(bytes.length) + ", " + nf0.format(dbg.lines) + " lines read",
             "Layer detection: " + mode,
             "Markers found: CHANGE_LAYER/LAYER_CHANGE=" + dbg.change +
-              ", numbered=" + dbg.numbered + ", M73 L=" + dbg.m73,
+              ", numbered=" + dbg.numbered +
+              (dbg.ignoredNumbered
+                ? " (+" + dbg.ignoredNumbered +
+                  " numbered annotations inside CHANGE_LAYER layers, ignored)"
+                : "") +
+              ", M73 L=" + dbg.m73,
             "Extruding moves: " + nf0.format(dbg.extrudingMoves) +
               ", max. extrusion Z: " + nf.format(dbg.maxZ) + " mm" +
               (declaredLayers != null ? ", layers per header: " + declaredLayers : ""),
