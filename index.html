@@ -630,8 +630,7 @@
           </div>
 
           <div class="chartbox">
-            <div class="ctitle">
-              <span>When the cleanings happen</span>
+            <div class="ctitle" style="justify-content:flex-end">
               <span class="legend">
                 <span><span class="sw" style="background:var(--accent)"></span>Layer time</span>
                 <span id="legendMain"><span class="sw" style="background:var(--amber)"></span>Main cleaning</span>
@@ -2639,6 +2638,124 @@
         // nozzle's first extrusion — from one at its layer end).
         var featureIsPrimeTower = false;
         var nonTowerExtruded = { 0:false, 1:false };
+        /* Dual-nozzle files emit one CHANGE_LAYER section per nozzle
+           for the same physical layer. The parser merges those
+           sections (same Z_HEIGHT / M73 L / numbered marker, or
+           first extrusion at the previous layer's height), so the
+           inserter must count the same way or every beforeLayer
+           number would land in the wrong section. A section's
+           identity is only known from the lines AFTER its marker,
+           hence this pre-scan: sectionRepeat[lineIndex] marks
+           markers that continue the previous physical layer. */
+        var sectionRepeat = {};
+        var hasCommentMarkers = false;
+        (function scanSections(){
+          var sections = [], cur = null;
+          var scanInConfig = false, scanPastEnd = false;
+          var scanAbsXYZ = true, scanAbsE = true;
+          var scanPosZ = 0, scanLastE = 0;
+          for (var li = 0; li < lines.length; li++){
+            var sline = lines[li];
+            var ssemi = sline.indexOf(";");
+            var scode = ssemi >= 0 ? sline.slice(0, ssemi) : sline;
+            var scomment = ssemi >= 0
+              ? sline.slice(ssemi+1).replace(/^\s+/, "") : "";
+            var strimmed = scode.replace(/^\s+/, "");
+            if (/^CONFIG_BLOCK_START\b/.test(scomment)){
+              if (sections.length) scanPastEnd = true;
+              else scanInConfig = true;
+            } else if (/^CONFIG_BLOCK_END\b/.test(scomment)){
+              scanInConfig = false;
+            } else if (/^EXECUTABLE_BLOCK_START\b/.test(scomment)){
+              scanInConfig = false;
+            } else if (/^EXECUTABLE_BLOCK_END\b/.test(scomment) &&
+                       sections.length){
+              scanPastEnd = true;
+            }
+            if (!scanInConfig && !scanPastEnd){
+              var smarker = detectLayerMarker(scomment);
+              if (smarker){
+                cur = { line: li, num: smarker.num, zHeight: null,
+                        m73: null, firstZ: null };
+                sections.push(cur);
+              } else if (cur){
+                if (cur.zHeight == null){
+                  var szm = scomment.match(/^Z_HEIGHT:\s*([\d.]+)/) ||
+                            scomment.match(/^Z:\s*([\d.]+)/);
+                  if (szm) cur.zHeight = parseFloat(szm[1]);
+                }
+                if (cur.m73 == null){
+                  var sm73 = strimmed.match(/^M73\b[^;]*\bL(-?[\d.]+)/);
+                  if (sm73) cur.m73 = parseFloat(sm73[1]);
+                }
+              }
+            }
+            // Track Z/E so a section's first extrusion height is known
+            // even when it carries no Z_HEIGHT identity.
+            var sgm = strimmed.match(/^G([0-3])\b/);
+            if (sgm){
+              var szw = strimmed.match(/\bZ(-?[\d.]+)/);
+              var sew = strimmed.match(/\bE(-?[\d.]+)/);
+              if (szw) scanPosZ = scanAbsXYZ
+                ? parseFloat(szw[1]) : scanPosZ + parseFloat(szw[1]);
+              if (sew && cur && cur.firstZ == null &&
+                  !scanInConfig && !scanPastEnd &&
+                  /\b[XY]-?[\d.]/.test(strimmed)){
+                var sev = parseFloat(sew[1]);
+                if (scanAbsE ? sev > scanLastE + 0.001 : sev > 0.001)
+                  cur.firstZ = scanPosZ;
+              }
+              if (sew){
+                var sev2 = parseFloat(sew[1]);
+                if (scanAbsE) scanLastE = sev2; else scanLastE += sev2;
+              }
+            }
+            if (/^G90\b/.test(strimmed)) scanAbsXYZ = true;
+            else if (/^G91\b/.test(strimmed)) scanAbsXYZ = false;
+            else if (/^M82\b/.test(strimmed)) scanAbsE = true;
+            else if (/^M83\b/.test(strimmed)) scanAbsE = false;
+            else if (/^G92\b/.test(strimmed)){
+              var s92e = strimmed.match(/\bE(-?[\d.]+)/);
+              if (s92e) scanLastE = parseFloat(s92e[1]);
+              var s92z = strimmed.match(/\bZ(-?[\d.]+)/);
+              if (s92z) scanPosZ = parseFloat(s92z[1]);
+            }
+          }
+          hasCommentMarkers = sections.length > 0;
+          var prevSec = null;
+          sections.forEach(function(sec){
+            var repeat = false;
+            if (prevSec){
+              if (sec.zHeight != null && prevSec.zHeight != null &&
+                  Math.abs(sec.zHeight - prevSec.zHeight) < 0.001)
+                repeat = true;
+              else if (sec.m73 != null && prevSec.m73 != null &&
+                       sec.m73 === prevSec.m73)
+                repeat = true;
+              else if (sec.num != null && prevSec.num != null &&
+                       sec.num === prevSec.num)
+                repeat = true;
+              else if (sec.zHeight == null && sec.num == null &&
+                       sec.firstZ != null){
+                var refZ = prevSec.zHeight != null
+                  ? prevSec.zHeight : prevSec.firstZ;
+                if (refZ != null && Math.abs(sec.firstZ - refZ) < 0.005)
+                  repeat = true;
+              }
+            }
+            if (repeat){
+              sectionRepeat[sec.line] = true;
+              // The physical layer keeps every identity signal its
+              // sections carried, for comparison with the next one.
+              if (prevSec.zHeight == null) prevSec.zHeight = sec.zHeight;
+              if (prevSec.m73 == null) prevSec.m73 = sec.m73;
+              if (prevSec.num == null) prevSec.num = sec.num;
+              if (prevSec.firstZ == null) prevSec.firstZ = sec.firstZ;
+            } else {
+              prevSec = sec;
+            }
+          });
+        })();
         function pendingFor(layerNum, nozzle, mode){
           for (var i = 0; i < cleaningsIn.length; i++){
             var c = cleaningsIn[i];
@@ -2718,12 +2835,27 @@
             var newLayer = null;
             if (marker){
               sawMarker = true;
-              if (extrudedSinceMarker || layerCounter === 0){
+              if (sectionRepeat[i]){
+                /* Second nozzle's section of the same physical
+                   layer: the layer number does not advance and
+                   nonTowerExtruded is kept (the first nozzle may
+                   already have printed model material in this
+                   layer). extrudedSinceMarker also stays set so the
+                   next real layer still counts even if this section
+                   extrudes nothing. A cleaning for this layer is
+                   placed by the activation / prime-tower logic at
+                   this nozzle's first extrusion below. */
+                featureIsPrimeTower = false;
+              } else if (extrudedSinceMarker || layerCounter === 0){
                 layerCounter++;
                 newLayer = layerCounter;
                 extrudedSinceMarker = false;
               }
-            } else if (m73){
+            } else if (m73 && !hasCommentMarkers){
+              /* M73 L only counts layers when the file has no
+                 comment markers (same rule as the parser); with
+                 markers present it is section identity, already
+                 handled by the pre-scan. */
               var lval = parseFloat(m73[1]);
               if (lval !== lastM73L){
                 lastM73L = lval;
@@ -2960,7 +3092,8 @@
         var hasM73 = searchBytes(bytes, "M73");
         var hasFeatures = searchBytes(bytes, "FEATURE:") || searchBytes(bytes, ";TYPE:");
         var dbg = { lines: 0, firstLines: [], layerComments: [],
-                    change: 0, numbered: 0, m73: 0, extrudingMoves: 0, maxZ: 0 };
+                    change: 0, numbered: 0, m73: 0, extrudingMoves: 0, maxZ: 0,
+                    mergedSections: 0 };
         var inConfig = false, lastM73L = null;
 
         var layersArr = [];
@@ -3011,6 +3144,11 @@
             primeTowerAtEnd: { 0:false, 1:false },
             primeTowerExtrudeRaw: { 0:0, 1:0 },
             primeTowerTimeRaw: { 0:0, 1:0 },
+            /* Physical-layer identity of this section, used to merge
+               the per-nozzle sections dual-nozzle files emit for one
+               layer (see mergeTentativeLayer). */
+            zDeclared: null, m73L: null, markerNum: null,
+            firstExtrudeZ: null,
             _firstExtrudeSeen: { 0:false, 1:false },
             _lastExtrudePrime: { 0:false, 1:false }
           };
@@ -3059,6 +3197,70 @@
           pending = seg;
         }
 
+        /* Dual-nozzle files (e.g. Bambu X2D with main + AUX support)
+           emit one CHANGE_LAYER section per nozzle for the SAME
+           physical layer, so counting markers double-counts layers
+           (419 sections for 208 declared layers). A section belongs
+           to the previous physical layer when its identity matches:
+           same Z_HEIGHT, same M73 L, same numbered marker, or — when
+           the section carries no Z_HEIGHT/numbered identity — first
+           extrusion at the previous layer's height. The tentative
+           layer started at the marker is then folded back into the
+           previous layer, summing times and OR-ing tower flags, so
+           layer numbers, tower counts and cleaning times all refer
+           to physical layers. insertWipeBlocks applies the same
+           identity rules so insertion points stay in sync. */
+        function mergeTentativeLayer(){
+          var cur = layersArr[layersArr.length-1];
+          var prev = layersArr[layersArr.length-2];
+          if (!cur || !prev || curLayer !== cur || phase !== "print")
+            return false;
+          flushPending();
+          prev.timeRaw += cur.timeRaw;
+          prev.path += cur.path;
+          prev.area += cur.area;
+          prev.perimeter += cur.perimeter;
+          FEATURES.forEach(function(f){
+            prev.featureRaw[f[0]] = (prev.featureRaw[f[0]] || 0) +
+              (cur.featureRaw[f[0]] || 0);
+          });
+          [0,1].forEach(function(n){
+            prev.toolTimeRaw[n] += cur.toolTimeRaw[n];
+            prev.toolExtrudeRaw[n] += cur.toolExtrudeRaw[n];
+            prev.primeTowerExtrudeRaw[n] += cur.primeTowerExtrudeRaw[n];
+            prev.primeTowerTimeRaw[n] += cur.primeTowerTimeRaw[n];
+            prev.primeTowerNozzles[n] =
+              prev.primeTowerNozzles[n] || cur.primeTowerNozzles[n];
+            prev.primeTowerAtStart[n] =
+              prev.primeTowerAtStart[n] || cur.primeTowerAtStart[n];
+            prev.primeTowerAtEnd[n] =
+              prev.primeTowerAtEnd[n] || cur.primeTowerAtEnd[n];
+            if (cur._firstExtrudeSeen[n])
+              prev._lastExtrudePrime[n] = cur._lastExtrudePrime[n];
+            prev._firstExtrudeSeen[n] =
+              prev._firstExtrudeSeen[n] || cur._firstExtrudeSeen[n];
+          });
+          prev.primeTower = prev.primeTower || cur.primeTower;
+          cur.toolOrder.forEach(function(n){
+            if (prev.toolOrder.indexOf(n) < 0) prev.toolOrder.push(n);
+          });
+          prev.segments = prev.segments.concat(cur.segments);
+          if (prev.zDeclared == null) prev.zDeclared = cur.zDeclared;
+          if (prev.m73L == null) prev.m73L = cur.m73L;
+          if (prev.markerNum == null) prev.markerNum = cur.markerNum;
+          if (prev.firstExtrudeZ == null)
+            prev.firstExtrudeZ = cur.firstExtrudeZ;
+          layersArr.pop();
+          curLayer = prev;
+          dbg.mergedSections++;
+          return true;
+        }
+        function prevPhysicalLayer(){
+          return layersArr.length >= 2 &&
+                 curLayer === layersArr[layersArr.length-1]
+            ? layersArr[layersArr.length-2] : null;
+        }
+
         function handleComment(raw){
           var c = raw.replace(/^\s+/, "");
           if (/layer/i.test(c) && dbg.layerComments.length < 12 &&
@@ -3083,12 +3285,35 @@
           var marker = detectLayerMarker(c);
           if (marker){
             if (marker.type === "change") dbg.change++; else dbg.numbered++;
-            if (!forceZ){ flushPending(); startLayer(null, null); }
+            if (!forceZ){
+              flushPending();
+              var beforeMarker = curLayer;
+              startLayer(null, null);
+              if (marker.num != null && curLayer.markerNum == null)
+                curLayer.markerNum = marker.num;
+              /* Same numbered marker as the previous layer: a second
+                 section of that physical layer, not a new one. */
+              var prevNum = prevPhysicalLayer();
+              if (curLayer !== beforeMarker && marker.num != null &&
+                  prevNum && prevNum.markerNum === marker.num)
+                mergeTentativeLayer();
+            }
             return;
           }
           var m;
           if ((m = c.match(/^Z_HEIGHT:\s*([\d.]+)/)) || (m = c.match(/^Z:\s*([\d.]+)/))){
-            if (curLayer) curLayer.zTop = parseFloat(m[1]);
+            if (curLayer && phase === "print"){
+              var zDecl = parseFloat(m[1]);
+              var prevZDecl = prevPhysicalLayer();
+              /* Same declared height as the previous layer: this
+                 section (the other nozzle) is part of that layer. */
+              if (!forceZ && curLayer.zDeclared == null && prevZDecl &&
+                  prevZDecl.zDeclared != null &&
+                  Math.abs(zDecl - prevZDecl.zDeclared) < 0.001)
+                mergeTentativeLayer();
+              if (curLayer.zDeclared == null) curLayer.zDeclared = zDecl;
+              curLayer.zTop = zDecl;
+            }
             return;
           }
           if ((m = c.match(/^LAYER_HEIGHT:\s*([\d.]+)/)) || (m = c.match(/^HEIGHT:\s*([\d.]+)/))){
@@ -3203,6 +3428,22 @@
             usedNozzles[tr.nozzle] = true;
             trackerExtrude(tr);
             if (curLayer && phase === "print"){
+              /* Section without Z_HEIGHT/numbered identity whose
+                 first extrusion sits at the previous layer's height:
+                 the other nozzle's section of that layer. */
+              var prevFirstZ = prevPhysicalLayer();
+              if (!forceZ && hasCommentMarkers && prevFirstZ &&
+                  curLayer.firstExtrudeZ == null &&
+                  curLayer.zDeclared == null &&
+                  curLayer.markerNum == null &&
+                  !(curLayer.path > 0)){
+                var prevZRef = prevFirstZ.zDeclared != null
+                  ? prevFirstZ.zDeclared : prevFirstZ.firstExtrudeZ;
+                if (prevZRef != null && Math.abs(nz - prevZRef) < 0.005)
+                  mergeTentativeLayer();
+              }
+              if (curLayer.firstExtrudeZ == null)
+                curLayer.firstExtrudeZ = nz;
               if (curLayer.toolOrder.indexOf(tr.nozzle) < 0)
                 curLayer.toolOrder.push(tr.nozzle);
               // Prime tower position for this nozzle in this layer:
@@ -3312,6 +3553,19 @@
                 slicerTime = w73.R * 60;
               // M73 L<n> = layer number. Only use as a marker when
               // there are no comment markers (else double-counted).
+              // With comment markers it still identifies sections:
+              // a section repeating the previous layer's L is the
+              // other nozzle's part of that physical layer.
+              if (w73.L != null){
+                var prevM73 = prevPhysicalLayer();
+                if (!forceZ && hasCommentMarkers && phase === "print" &&
+                    curLayer && curLayer.m73L == null && prevM73 &&
+                    prevM73.m73L != null && w73.L === prevM73.m73L)
+                  mergeTentativeLayer();
+                else if (hasCommentMarkers && phase === "print" &&
+                         curLayer && curLayer.m73L == null)
+                  curLayer.m73L = w73.L;
+              }
               if (w73.L != null && w73.L !== lastM73L){
                 lastM73L = w73.L;
                 dbg.m73++;
@@ -3319,6 +3573,8 @@
                     (!curLayer || curLayer.path > 0)){
                   flushPending();
                   startLayer(null, null);
+                  if (curLayer && curLayer.m73L == null)
+                    curLayer.m73L = w73.L;
                 }
               }
             }
@@ -3401,7 +3657,10 @@
             "Extruding moves: " + nf0.format(dbg.extrudingMoves) +
               ", max. extrusion Z: " + nf.format(dbg.maxZ) + " mm" +
               (declaredLayers != null ? ", layers per header: " + declaredLayers : ""),
-            "Layers detected: " + layersArr.length,
+            "Layers detected: " + layersArr.length +
+              (dbg.mergedSections
+                ? " (" + dbg.mergedSections + " extra per-nozzle sections merged into their physical layer)"
+                : ""),
             "Nozzles extruding: " + [0,1].filter(function(n){ return usedNozzles[n]; })
               .map(function(n){ return nozzleName(n); }).join(", ") +
               (meta.printer ? " · printer: " + meta.printer : "") +
@@ -3851,11 +4110,27 @@
         function cv(name){ return cs.getPropertyValue(name).trim(); }
         var colAccent=cv("--accent"), colAmber=cv("--amber"), colAux=cv("--aux"),
             colGrid=cv("--line-soft"), colFaint=cv("--faint");
-        var svg=[];
+        /* Build real SVG nodes instead of an innerHTML string:
+           hosts that intercept innerHTML and re-parse the fragment
+           in an HTML context turn self-closing SVG tags (<line/>,
+           <polyline/>, ...) into nested unknown elements, and the
+           whole chart silently disappears. createElementNS nodes
+           render everywhere. */
+        var nodes=[];
+        function svgEl(name, attrs, text){
+          var el=document.createElementNS("http://www.w3.org/2000/svg", name);
+          for (var k in attrs) el.setAttribute(k, attrs[k]);
+          if (text != null) el.textContent=text;
+          nodes.push(el);
+          return el;
+        }
         for (var g=0;g<=4;g++){
           var gv=yMax*g/4, gy=Y(gv);
-          svg.push('<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="'+colGrid+'" stroke-width="1"/>');
-          svg.push('<text x="'+(padL-8)+'" y="'+(gy+4)+'" fill="'+colFaint+'" font-size="12" text-anchor="end">'+nf.format(gv)+' s</text>');
+          svgEl("line", { x1:padL, y1:gy, x2:W-padR, y2:gy,
+                          stroke:colGrid, "stroke-width":1 });
+          svgEl("text", { x:padL-8, y:gy+4, fill:colFaint,
+                          "font-size":12, "text-anchor":"end" },
+                nf.format(gv)+" s");
         }
         var linePts=[], areaPts=[];
         for (var b2=0;b2<bins;b2++){
@@ -3863,20 +4138,33 @@
           linePts.push(x.toFixed(1)+","+y.toFixed(1));
           areaPts.push(x.toFixed(1)+","+y.toFixed(1));
         }
-        svg.push('<polygon points="'+padL+','+(padT+ih)+' '+areaPts.join(" ")+' '+(W-padR)+','+(padT+ih)+'" fill="'+colAccent+'" fill-opacity="0.16"/>');
-        svg.push('<polyline points="'+linePts.join(" ")+'" fill="none" stroke="'+colAccent+'" stroke-width="2" stroke-linejoin="round"/>');
+        svgEl("polygon", { points:padL+","+(padT+ih)+" "+areaPts.join(" ")+" "+
+                                   (W-padR)+","+(padT+ih),
+                           fill:colAccent, "fill-opacity":0.16 });
+        svgEl("polyline", { points:linePts.join(" "), fill:"none",
+                            stroke:colAccent, "stroke-width":2,
+                            "stroke-linejoin":"round" });
         cleanings.forEach(function(c){
           var x=X(c.beforeLayer-1);
           var col=c.nozzle===1 ? colAux : colAmber;
-          svg.push('<line x1="'+x+'" y1="'+padT+'" x2="'+x+'" y2="'+(padT+ih)+'" stroke="'+col+'" stroke-width="1.6" stroke-dasharray="5 4"/>');
-          svg.push('<circle cx="'+x+'" cy="'+padT+'" r="4" fill="'+col+'"/>');
-          svg.push('<text x="'+x+'" y="'+(padT+ih+18)+'" fill="'+col+'" font-size="12" font-weight="600" text-anchor="middle">'+c.beforeLayer+'</text>');
+          svgEl("line", { x1:x, y1:padT, x2:x, y2:padT+ih, stroke:col,
+                          "stroke-width":1.6, "stroke-dasharray":"5 4" });
+          svgEl("circle", { cx:x, cy:padT, r:4, fill:col });
+          svgEl("text", { x:x, y:padT+ih+18, fill:col, "font-size":12,
+                          "font-weight":600, "text-anchor":"middle" },
+                String(c.beforeLayer));
         });
         if (clipped)
-          svg.push('<text x="'+(padL+6)+'" y="'+(padT+13)+'" fill="'+colFaint+'" font-size="11.5">Peaks clipped (first/solid layers, max '+nf.format(maxV)+' s)</text>');
-        svg.push('<text x="'+padL+'" y="'+(Hh-4)+'" fill="'+colFaint+'" font-size="12">Layer 1</text>');
-        svg.push('<text x="'+(W-padR)+'" y="'+(Hh-4)+'" fill="'+colFaint+'" font-size="12" text-anchor="end">Layer '+nf0.format(n)+'</text>');
-        $("chart").innerHTML = svg.join("");
+          svgEl("text", { x:padL+6, y:padT+13, fill:colFaint, "font-size":11.5 },
+                "Peaks clipped (first/solid layers, max "+nf.format(maxV)+" s)");
+        svgEl("text", { x:padL, y:Hh-4, fill:colFaint, "font-size":12 },
+              "Layer 1");
+        svgEl("text", { x:W-padR, y:Hh-4, fill:colFaint, "font-size":12,
+                        "text-anchor":"end" },
+              "Layer "+nf0.format(n));
+        var chart=$("chart");
+        while (chart.firstChild) chart.removeChild(chart.firstChild);
+        nodes.forEach(function(el){ chart.appendChild(el); });
       }
 
       function drawTimeline(totalPrint){
