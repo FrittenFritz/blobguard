@@ -111,6 +111,21 @@
       }
       .chip:hover{ color:var(--text); border-color:var(--line-strong); }
       .chip.active{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
+      /* Coming-soon options stay greyed out, but the badge itself must
+         remain clearly readable: no opacity on the whole button (the
+         generic .chip:disabled rule would dim the badge too), instead
+         muted button colours plus a solid amber badge. */
+      .chip.coming-soon, .chip.coming-soon:disabled{
+        opacity:1; cursor:not-allowed; color:#5f6a64;
+        background:rgba(255,255,255,.015); border-color:rgba(255,255,255,.06);
+      }
+      .chip.coming-soon:hover{ color:#5f6a64; border-color:rgba(255,255,255,.06); }
+      .chip .soon-badge{
+        display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px;
+        border:1px solid var(--amber); background:var(--amber);
+        color:#241a00; font-size:10.5px; font-weight:800; letter-spacing:.07em;
+        text-transform:uppercase; vertical-align:1px; white-space:nowrap;
+      }
       details.adv{ margin-top:14px; border-top:1px solid var(--line-soft); padding-top:6px; }
       details.adv summary{
         cursor:pointer; color:var(--muted); font-size:13.5px; font-weight:600;
@@ -245,7 +260,7 @@
       .nozzleinfo .nrow{ display:flex; gap:8px; align-items:baseline; margin-top:5px; flex-wrap:wrap; }
       .ndot{ flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--amber); align-self:center; }
       .ndot.aux{ background:var(--aux); }
-      .chips.seg .chip{ flex:1 1 30%; text-align:center; }
+      .chips.seg .chip{ flex:1 1 30%; text-align:center; letter-spacing:.06em; font-weight:600; }
       .chip:disabled{ opacity:.4; cursor:not-allowed; }
       .chip:disabled:hover{ color:var(--muted); border-color:var(--line); }
       input:disabled{ opacity:.45; }
@@ -315,7 +330,7 @@
       .disclaimer strong{ color:var(--amber); font-weight:700; }
       .ghlink{
         flex:1 1 100%; margin-top:14px;
-        display:flex; justify-content:center;
+        display:flex; justify-content:center; align-items:center; gap:12px;
       }
       .ghlink a{
         display:inline-flex; align-items:center; gap:8px;
@@ -327,6 +342,9 @@
       .ghlink a:hover{ color:var(--accent); border-color:var(--accent); }
       .ghlink a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
       .ghlink svg{ flex:0 0 auto; }
+      .versionmark{
+        color:var(--faint); font-size:11.5px; letter-spacing:.04em;
+      }
       @media (max-width:560px){
         .brandbar{ padding:14px 0 14px; margin-bottom:18px; }
         .wordmark{ font-size:23px; }
@@ -516,9 +534,9 @@
         <div id="nozzleChoice" hidden>
           <div class="subhead">Which nozzle gets cleaned?</div>
           <div class="chips seg" id="nozzleMode" role="group" aria-label="Which nozzle gets cleaned">
-            <button class="chip active" type="button" data-nozzle-mode="main">Main nozzle only</button>
-            <button class="chip" type="button" data-nozzle-mode="aux">AUX nozzle only</button>
-            <button class="chip" type="button" data-nozzle-mode="both">Both, separately</button>
+            <button class="chip active" type="button" data-nozzle-mode="main">MAIN NOZZLE</button>
+            <button class="chip coming-soon" type="button" data-nozzle-mode="aux" disabled aria-disabled="true" title="Coming soon — AUX nozzle cleaning is not available yet">AUX NOZZLE<span class="soon-badge">Coming soon</span></button>
+            <button class="chip coming-soon" type="button" data-nozzle-mode="both" disabled aria-disabled="true" title="Coming soon — cleaning both nozzles is not available yet">BOTH<span class="soon-badge">Coming soon</span></button>
           </div>
           <p class="hint" id="nozzleHint"></p>
         </div>
@@ -539,7 +557,7 @@
             <div class="inputwrap"><input id="interval" data-setting data-render-only type="number" inputmode="decimal" min="1" step="1" value="20" /><span class="unit">min</span></div>
           </div>
         </div>
-        <p class="hint">Counts the selected nozzle’s own printing time.</p>
+        <p class="hint" id="intervalHint">Counts the nozzle’s own printing time.</p>
 
         <details class="adv" id="advanced">
           <summary>Advanced settings</summary>
@@ -658,6 +676,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             <span>BlobGuard on GitHub</span>
           </a>
+          <span class="versionmark">v1.0.1</span>
         </div>
       </footer>
     </div>
@@ -3866,12 +3885,18 @@
       }
 
       /* ---------- Cleaning layers (per nozzle) ----------
-         Each selected nozzle has its own clock that counts only that
-         nozzle's own printing time within layers (its extrusion, travel
-         and retracts while it is active). Time the other nozzle spends
-         printing support does not move this clock. A cleaning becomes due
-         after a layer and is placed at that nozzle's next activation:
-         the next layer in which it extrudes again.
+         The main nozzle's clock counts only its own printing time
+         within layers (its extrusion, travel and retracts while it is
+         active), and so does a single nozzle. The AUX nozzle in a
+         dual-nozzle print is different: it typically extrudes only
+         support interface for a few seconds per layer, so its own
+         printing time may never add up to the interval, while it sits
+         hot in the printer and oozes the whole time. Its clock
+         therefore counts elapsed print time (the full layer time),
+         reset at the cleaning itself, not when it became due. A
+         cleaning becomes due after a layer and is placed at that
+         nozzle's next activation: the next layer in which it
+         extrudes again.
 
          Prime tower (automatic, no setting needed): when the file has an
          active prime/wipe tower and tower timing is not switched off in
@@ -3914,6 +3939,10 @@
         var total = 0, i;
         for (i = 0; i < lys.length; i++){ total += lys[i].time; lys[i].cum = total; }
         var selected = selectedNozzles(s);
+        var dual = !!(nozzleInfo && nozzleInfo.dual);
+        // Only the AUX nozzle of a dual-nozzle print runs on elapsed
+        // print time; main and single-nozzle behaviour is unchanged.
+        function elapsedClock(nozzle){ return dual && nozzle === 1; }
         var useTower = primeTowerEffective(s, lys);
         var list = [], sinceLast = {}, skipped = {};
         function nozzleExtrude(L, nozzle){
@@ -3926,6 +3955,13 @@
           if (L.primeTowerExtrudeRaw && L.primeTowerExtrudeRaw[nozzle] != null)
             return L.primeTowerExtrudeRaw[nozzle];
           return 0;
+        }
+        // Elapsed time still to run after a cleaning placed before the
+        // tower at a layer's end: the tower section itself (both
+        // nozzles' tower extrusion approximates its duration).
+        function towerElapsed(L, nozzle){
+          var t = towerExtrude(L, 0) + towerExtrude(L, 1);
+          return t > 0 ? t : towerExtrude(L, nozzle);
         }
         // Is there model printing for this nozzle after the tower point?
         // A cleaning before a tower nobody prints after would be pointless.
@@ -3960,12 +3996,22 @@
         }
         selected.forEach(function(nozzle){
           var since = 0, skipThrough = -1;
+          var elapsed = elapsedClock(nozzle);
+          // Layer in which an elapsed-clock cleaning sits at this
+          // nozzle's activation: only the time from the activation
+          // onward counts toward the next interval.
+          var partialLayer = -1, partialAtStart = false;
           sinceLast[nozzle] = 0; skipped[nozzle] = 0;
           for (var li = 0; li < lys.length; li++){
             if (li <= skipThrough) continue; // time before a scheduled cleaning
             var L = lys[li];
-            var nozzleTime = L.toolTime && L.toolTime[nozzle] != null
+            var ownTime = L.toolTime && L.toolTime[nozzle] != null
               ? L.toolTime[nozzle] : (nozzle === 0 ? L.time : 0);
+            var nozzleTime = ownTime;
+            if (elapsed)
+              nozzleTime = (li === partialLayer && !partialAtStart)
+                ? ownTime : L.time;
+            if (li === partialLayer) partialLayer = -1;
             since += nozzleTime;
             if (since < intervalSec) continue;
             if (useTower){
@@ -4001,7 +4047,8 @@
                   // Cleaning sits before the tower at this layer's end;
                   // only the tower time after it counts onward.
                   skipThrough = opp.idx;
-                  since = towerExtrude(tLayer, nozzle);
+                  since = elapsed ? towerElapsed(tLayer, nozzle)
+                    : towerExtrude(tLayer, nozzle);
                 }
                 continue;
               }
@@ -4043,6 +4090,14 @@
               nearEnd: (total - lys[li].cum) < Math.min(120, intervalSec*0.15)
             });
             since = 0;
+            if (elapsed){
+              // The cleaning happens in the activation layer, so the
+              // elapsed time before it must not count toward the next
+              // interval; that layer counts from the activation on.
+              skipThrough = act - 1;
+              partialLayer = act;
+              partialAtStart = atStart;
+            }
             // Layers between li+1 and act-1 have no time for this nozzle by
             // construction; the activation layer's own time is counted when
             // the loop reaches it (after its cleaning).
@@ -4063,6 +4118,19 @@
 
       /* ---------- Render results ---------- */
       var lastFilamentM = 0;
+      // "AUX printed only 5:30 min in total" — shown when no cleaning
+      // is scheduled, so the reason is visible instead of a bare
+      // "No cleaning needed".
+      function nozzleTotalsText(){
+        if (!summary || !summary.nozzleTotals || !summary.selected)
+          return "";
+        var dual = !!(nozzleInfo && nozzleInfo.dual);
+        return summary.selected.map(function(n){
+          return nozzleShort(n) + " printed " +
+            (dual && n === 1 ? "only " : "") +
+            fmtDur(summary.nozzleTotals[n] || 0) + " in total";
+        }).join(" · ");
+      }
       function render(s){
         if (!layers.length) return;
         var rawLayer = 0, maxLayer = 0;
@@ -4167,7 +4235,9 @@
             $("cleaningDetails").hidden = false;
           } else {
             $("modifiedInfo").textContent =
-              "No cleaning needed at this interval. Try a shorter one.";
+              "No cleaning needed at this interval. " +
+              (nozzleTotalsText() ? nozzleTotalsText() + ". " : "") +
+              "Try a shorter one.";
             $("cleaningDetails").hidden = true;
           }
         } else {
@@ -4290,12 +4360,12 @@
         var wrap=$("tableWrap");
         var dual = !!(nozzleInfo && nozzleInfo.dual);
         if (!cleanings.length){
-          var who = dual
-            ? "the selected nozzle (" + summary.selected.map(nozzleName).join(" + ") + ")"
-            : "the nozzle";
           wrap.innerHTML='<div class="noclean"><strong>No cleaning needed.</strong> '+
-            'The printing time of '+who+' stays below the interval of '+
-            nf.format(s.intervalMin)+' min, or the interval is only reached at the end of the print.</div>';
+            (nozzleTotalsText() ? esc(nozzleTotalsText())+'. ' : '')+
+            'Elapsed print time '+fmtDur(summary.layerTotal)+
+            ', interval '+nf.format(s.intervalMin)+' min'+
+            (dual ? ' (AUX counts elapsed time)' : '')+
+            ' — the interval is not reached, or only at the end of the print / after the selected nozzle’s last activation.</div>';
           return;
         }
         var html='<table><thead><tr>'+
@@ -4327,7 +4397,9 @@
               '<span class="sub">'+esc(nozzleFilamentText(nozzleInfo, c.nozzle))+'</span></td>':'')+
             '<td class="hideS">'+c.afterLayer+'</td>'+
             '<td>'+nf.format(c.height)+' mm</td>'+
-            '<td>'+fmtClock(c.since)+'<span class="sub">'+(dual?nozzleShort(c.nozzle)+" printing time":"printing time")+'</span></td>'+
+            '<td>'+fmtClock(c.since)+'<span class="sub">'+(dual
+              ? (c.nozzle===1 ? "elapsed print time" : "Main printing time")
+              : "printing time")+'</span></td>'+
             '<td>'+fmtClock(elapsed)+'</td>'+
             '<td class="hideS">'+fmtClock(c.remaining)+'</td>'+
             '</tr>';
@@ -4529,8 +4601,12 @@
         $("legendMain").hidden = activeNozzles.indexOf(0) < 0;
         $("legendAux").hidden = activeNozzles.indexOf(1) < 0;
         $("nozzleChoice").hidden = !dual;
+        /* AUX / Both are "Coming soon": keep the code path intact for
+           later, but never let the UI select them for now. */
+        if (nozzleMode !== "main") nozzleMode = "main";
         document.querySelectorAll("#nozzleMode .chip").forEach(function(c){
-          c.disabled = !dual;
+          var comingSoon = c.getAttribute("data-nozzle-mode") !== "main";
+          c.disabled = !dual || comingSoon;
           c.classList.toggle("active", c.getAttribute("data-nozzle-mode") === nozzleMode);
         });
         var singleAux = nozzleInfo && !dual && nozzleInfo.singleNozzle === 1;
@@ -4554,8 +4630,13 @@
                 "</span>";
             }).join("");
           $("nozzleHint").textContent =
-            "Most prints only need the main nozzle cleaned.";
+            "AUX nozzle cleaning is coming soon. For now, only the " +
+            "main nozzle can be cleaned.";
+          $("intervalHint").textContent =
+            "Counts the main nozzle’s own printing time.";
         } else if (nozzleInfo){
+          $("intervalHint").textContent =
+            "Counts the nozzle’s own printing time.";
           var n = nozzleInfo.singleNozzle != null ? nozzleInfo.singleNozzle : 0;
           box.innerHTML = "<strong>1 nozzle detected</strong>" +
             (nozzleInfo.printer ? " · " + esc(nozzleInfo.printer) : "") +
