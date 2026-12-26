@@ -20,7 +20,7 @@ BlobGuard detects one vs. two nozzles, the filament per nozzle and a prime tower
 - Bambu Lab printers only — the wipe commands are Bambu-specific. OrcaSlicer files work when sliced for a Bambu printer.
 - A prime tower is recommended for the cleanest result, but not required.
 - Generated files may take slightly longer to load when sent to the printer. That's normal.
-- Beta: supervise the first cleaning.
+- Supervise the first cleaning.
 
 ## Disclaimer
 

@@ -277,13 +277,6 @@
       }
       .wordmark .guard{ color:var(--accent); }
       .wordmark .tld{ color:var(--faint); font-weight:600; }
-      .wordmark .beta{
-        display:inline-block; margin-left:8px; margin-top:2px; padding:3px 7px;
-        font-size:10px; font-weight:700; letter-spacing:.14em; line-height:1;
-        color:var(--amber); border:1px solid rgb(var(--amber-rgb)/.55);
-        background:rgb(var(--amber-rgb)/.1); border-radius:999px;
-        vertical-align:top;
-      }
       .tagline{ margin:3px 0 0; color:var(--muted); font-size:13.5px; line-height:1.3; }
       .intro{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:8px 32px; align-items:end; margin-bottom:20px; }
       .intro h1{ font-size:27px; line-height:1.18; margin:0; max-width:16ch; }
@@ -538,7 +531,45 @@
       }
       .demo-play:hover .demo-play-icon{ background:var(--accent-hover); }
       .demo-play-time{ color:#b7bfba; font-weight:500; font-variant-numeric:tabular-nums; }
-      .demo figcaption{ margin-top:9px; color:var(--faint); font-size:13px; }
+
+      /* ---- Demo video lightbox (desktop) ---- */
+      .demo-lightbox{
+        position:fixed; inset:0; z-index:100;
+        display:flex; align-items:center; justify-content:center;
+        padding:32px;
+        background:rgb(0 0 0 / .78);
+        opacity:0; transition:opacity .18s ease;
+      }
+      .demo-lightbox[hidden]{ display:none; }
+      .demo-lightbox.is-open{ opacity:1; }
+      .demo-lightbox-box{
+        position:relative; width:min(1100px, 92vw, calc((100vh - 64px) * 16 / 9));
+        transform:scale(.96); transition:transform .18s ease;
+      }
+      .demo-lightbox.is-open .demo-lightbox-box{ transform:scale(1); }
+      .demo-lightbox-slot{
+        aspect-ratio:16 / 9; background:#000;
+        border:1px solid rgb(255 255 255 / .18);
+        border-radius:14px; overflow:hidden;
+        box-shadow:0 24px 80px rgb(0 0 0 / .55);
+      }
+      .demo-lightbox-slot video{
+        width:100%; height:100%; display:block; object-fit:contain; background:#000;
+      }
+      .demo-lightbox-close{
+        position:absolute; top:-18px; right:-18px; z-index:1;
+        width:40px; height:40px; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        appearance:none; cursor:pointer; font:inherit; font-size:22px; line-height:1;
+        color:#fff; background:rgb(16 18 20 / .92);
+        border:1px solid rgb(255 255 255 / .28);
+      }
+      .demo-lightbox-close:hover{ border-color:var(--accent); }
+      .demo-lightbox-close:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+      body.demo-lightbox-open{ overflow:hidden; }
+      @media (prefers-reduced-motion: reduce){
+        .demo-lightbox, .demo-lightbox-box{ transition:none; }
+      }
     </style>
   </head>
   <body>
@@ -546,7 +577,7 @@
       <header class="brandbar">
         <div class="brand">
           <div>
-            <button class="wordmark" id="wordmark" type="button">Blob<span class="guard">Guard</span><span class="beta">BETA</span></button>
+            <button class="wordmark" id="wordmark" type="button">Blob<span class="guard">Guard</span></button>
             <p class="tagline">Automatic nozzle cleaning for Bambu Studio and OrcaSlicer prints</p>
           </div>
         </div>
@@ -573,7 +604,6 @@
             </button>
             <noscript><style>.demo-play{ display:none; }</style></noscript>
           </div>
-          <figcaption>A real cleaning, mid-print, on a Bambu Lab X2D.</figcaption>
         </figure>
       </div>
 
@@ -600,7 +630,7 @@
           </div></li>
         </ol>
         <details class="guidemore">
-          <summary>More detail &amp; troubleshooting</summary>
+          <summary>FAQ</summary>
           <div class="guidebody">
             <h3>Is it worth it for my filament?</h3>
             <p>On short PLA/PETG prints the nozzle usually stays clean, so wipes only add pauses and possible resume marks. Save it for filament you’ve seen blobbing.</p>
@@ -813,23 +843,70 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             <span>BlobGuard on GitHub</span>
           </a>
-          <span class="version">v1.1.0</span>
+          <span class="version">v1.2.0</span>
         </div>
       </footer>
     </div>
     <div class="toast" id="toast" role="status"></div>
+
+    <div class="demo-lightbox" id="demoLightbox" hidden role="dialog" aria-modal="true" aria-label="Demo video">
+      <div class="demo-lightbox-box">
+        <button class="demo-lightbox-close" id="demoLightboxClose" type="button" aria-label="Close video">&times;</button>
+        <div class="demo-lightbox-slot" id="demoLightboxSlot"></div>
+      </div>
+    </div>
 
     <script>
     (function(){
       "use strict";
       var video = document.getElementById("demoVideo");
       var play = document.getElementById("demoPlay");
+      var lightbox = document.getElementById("demoLightbox");
+      var slot = document.getElementById("demoLightboxSlot");
+      var closeBtn = document.getElementById("demoLightboxClose");
       if (!video || !play) return;
+      var frame = video.parentNode;
+      var lightboxOpen = false;
       video.removeAttribute("controls");
+
+      function useLightbox(){
+        return !!(lightbox && slot && window.matchMedia("(min-width: 761px)").matches);
+      }
+      function openLightbox(){
+        if (!useLightbox() || lightboxOpen) return;
+        lightboxOpen = true;
+        slot.appendChild(video);
+        lightbox.hidden = false;
+        document.body.classList.add("demo-lightbox-open");
+        requestAnimationFrame(function(){ lightbox.classList.add("is-open"); });
+        if (closeBtn) closeBtn.focus();
+      }
+      function closeLightbox(){
+        if (!lightboxOpen) return;
+        lightboxOpen = false;
+        video.pause();
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        document.body.classList.remove("demo-lightbox-open");
+        frame.insertBefore(video, play);
+        play.hidden = false;
+        play.focus();
+      }
+      if (lightbox) {
+        lightbox.addEventListener("click", function(e){
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+      document.addEventListener("keydown", function(e){
+        if (lightboxOpen && e.key === "Escape") closeLightbox();
+      });
+
       play.addEventListener("click", function(){
         if (video.ended) video.currentTime = 0;
         play.hidden = true;
         video.controls = true;
+        openLightbox();
         var start = function(){
           var p = video.play();
           if (p && p.catch) p.catch(function(){ /* controls stay available */ });
@@ -842,10 +919,15 @@
           video.src = window.BLOBGUARD_DEMO_VIDEO;
           start();
         };
-        sc.onerror = function(){ play.hidden = false; };
+        sc.onerror = function(){
+          if (lightboxOpen) closeLightbox();
+          play.hidden = false;
+        };
         document.head.appendChild(sc);
       });
-      video.addEventListener("ended", function(){ play.hidden = false; });
+      video.addEventListener("ended", function(){
+        if (!lightboxOpen) play.hidden = false;
+      });
     })();
     </script>
     <script>
