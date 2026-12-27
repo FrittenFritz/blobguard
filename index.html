@@ -22,7 +22,7 @@
       button, select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
       * { box-sizing: border-box; }
-      /* Bambu design: dark graphite + Bambu green */
+      
       :root{
         --bg:#101214; --panel:#1b1e20; --panel2:#222629; --panel3:#2b3033;
         --line:#3d4347; --line-soft:#2e3336; --line-strong:#565f64;
@@ -34,7 +34,7 @@
         --red:#ff7a6b; --aux:#82c7e8; --aux-rgb:130 199 232;
         --radius:14px;
       }
-      /* OrcaSlicer design (easter egg): deep blue-slate + orca teal */
+      
       :root[data-theme="orca"]{
         --bg:#0d141b; --panel:#141e28; --panel2:#1a2733; --panel3:#223242;
         --line:#33485c; --line-soft:#24384a; --line-strong:#4a6782;
@@ -68,7 +68,7 @@
         display:inline-flex; align-items:center; justify-content:center;
         font-size:12px; font-weight:700;
       }
-      /* Drop zone */
+      
       .drop{
         border:1.5px dashed var(--line-strong); border-radius:12px; padding:22px 14px;
         text-align:center; cursor:pointer; transition:border-color .15s, background .15s;
@@ -97,7 +97,7 @@
       .btn.wide{ width:100%; margin-top:10px; }
       .btnrow{ display:flex; flex-wrap:wrap; gap:8px; }
       .btnrow .btn{ flex:1 1 auto; }
-      /* Inputs */
+      
       .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px 12px; }
       .field{ min-width:0; }
       .field.full{ grid-column:1 / -1; }
@@ -132,7 +132,7 @@
       details.adv .grid{ margin-top:8px; }
       .subhead{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin:16px 0 10px; }
       .subhead:first-of-type{ margin-top:2px; }
-      /* Results */
+      
       .empty{ text-align:center; padding:34px 18px; color:var(--muted); }
       .empty svg{ color:var(--faint); margin-bottom:8px; }
       .empty .big{ color:var(--text); font-weight:600; font-size:16px; margin-bottom:4px; }
@@ -190,8 +190,7 @@
       .status progress::-webkit-progress-bar{ background:var(--panel3); border-radius:4px; }
       .status progress::-webkit-progress-value{ background:var(--accent); border-radius:4px; }
       .status progress::-moz-progress-bar{ background:var(--accent); border-radius:4px; }
-      /* Loading progress, same design in the Step 1 box (top, under
-         its heading) and in the download box below */
+      
       .status{ flex-wrap:wrap; }
       .status span{ min-width:0; overflow-wrap:anywhere; }
       .status progress{ flex:1 1 160px; min-width:120px; }
@@ -248,7 +247,6 @@
         .brow{ grid-template-columns:104px 1fr 96px; gap:7px; font-size:12.5px; }
       }
 
-
       .nozzleinfo{
         border:1px solid var(--line-soft); background:var(--panel2); border-radius:12px;
         padding:11px 13px; font-size:13.5px; color:var(--muted); margin-bottom:10px;
@@ -275,7 +273,6 @@
       }
       .modbox .modtitle{ font-weight:650; font-size:15px; }
 
-      /* ---- BlobGuard brand ---- */
       :root{ --radius:12px; }
       ::selection{ background:rgb(var(--accent-rgb)/.35); }
       .wrap{ padding-top:0; }
@@ -352,12 +349,12 @@
         .btn:active{ transform:none; }
       }
 
-      /* ---- BlobGuard layout: one clear path, top to bottom ---- */
       .wrap{ max-width:920px; }
       .intro{ display:block; margin-bottom:22px; }
       .intro h1{ max-width:none; font-size:30px; }
       .intro .lede{ margin-top:8px; font-size:16px; max-width:none; }
       .trustline{ margin:14px 0 0; color:var(--accent); font-size:13.5px; font-weight:650; }
+      .trybtn{ margin-top:14px; padding:12px 18px; font-size:15px; font-weight:650; }
       .compatbox{ margin:14px 0 0; padding:12px 14px; border-radius:10px;
         border:1px solid rgba(250,204,21,.45); background:rgba(250,204,21,.08);
         color:var(--text); font-size:14px; line-height:1.5; }
@@ -385,7 +382,7 @@
       .card h2{ font-size:16px; margin-bottom:14px; }
       .drop{ padding:34px 16px; }
       .drop .big{ font-size:17px; }
-      /* Loaded state: animated green check */
+      
       .drop .drop-loaded{ display:none; }
       .drop.loaded{
         border-style:solid; border-color:rgb(var(--accent-rgb)/.55);
@@ -463,7 +460,7 @@
       .debugbox summary{ cursor:pointer; font-weight:600; color:var(--muted); padding:4px 0; }
       .togglefield label{ display:flex; align-items:center; gap:9px; font-size:14px; color:var(--text); cursor:pointer; padding:9px 0 2px; }
       .togglefield input[type="checkbox"]{ width:18px; height:18px; flex:0 0 auto; accent-color:var(--accent); cursor:pointer; }
-      /* ---- How to use guide ---- */
+      
       .howto{ padding:18px 20px 12px; }
       .howto h2{ margin-bottom:3px; }
       .howto .howto-sub{ color:var(--muted); font-size:13.5px; margin:0 0 16px; }
@@ -497,7 +494,7 @@
       .guidebody li{ margin:5px 0; }
       .guidebody strong{ color:var(--text); font-weight:600; }
       .guidebody em{ color:var(--text); font-style:normal; font-weight:600; }
-      /* Coming-soon nozzle buttons (v1.0.1: main nozzle only) */
+      
       .chip.soon{ opacity:.38; }
       .chip .soonbadge{
         display:inline-block; margin-left:7px; padding:2px 7px; vertical-align:1px;
@@ -508,7 +505,6 @@
       .ghlink{ align-items:center; gap:12px; }
       .ghlink .version{ color:var(--faint); font-size:13px; font-variant-numeric:tabular-nums; }
 
-      /* ---- Theme easter egg: keep clicking the wordmark ---- */
       .wordmark{
         appearance:none; background:none; border:none; padding:0; min-height:0;
         font-family:inherit; text-align:left; display:block;
@@ -523,7 +519,6 @@
         transition:background-color .35s ease, border-color .35s ease, color .35s ease;
       }
 
-      /* ---- Demo video beside the intro ---- */
       .intro{
         display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr);
         gap:22px 32px; align-items:center;
@@ -569,7 +564,7 @@
       }
       .demo-play:hover .demo-play-icon{ background:var(--accent-hover); }
       .demo-play-time{ color:#b7bfba; font-weight:500; font-variant-numeric:tabular-nums; }
-      /* Desktop lightbox: play opens the video large over a dimmed page */
+      
       body.demo-locked{ overflow:hidden; }
       .demo-lightbox{
         position:fixed; inset:0; z-index:60;
@@ -604,7 +599,6 @@
         .demo-lightbox, .demo-lightbox .demo-frame{ animation:none; }
       }
 
-      /* ---- Language switcher (top right) ---- */
       .brandbar{ position:relative; }
       .brand{ padding-right:112px; }
       .langswitch{
@@ -623,7 +617,6 @@
       .langswitch button.active{ background:var(--accent); color:var(--accent-ink); }
       .langswitch button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 
-      /* ---- Test print ---- */
       .testprint{ padding:18px 20px; }
       .testprint h2{ margin-bottom:3px; }
       .testprint .test-sub{ color:var(--muted); font-size:13.5px; margin:0 0 14px; }
@@ -656,6 +649,7 @@
           <h1 data-i18n="introTitle">Stop nozzle blobs before they ruin the print.</h1>
           <p class="lede" data-i18n="introLede">Works with <strong>any filament</strong> — drop in your sliced <strong>.gcode.3mf</strong> file, pick a cleaning interval, and download it back ready to print. Most useful with fiber-filled blends (carbon, glass) and on long prints, where material slowly builds up on the nozzle tip.</p>
           <p class="trustline" data-i18n="trustline">Free &middot; No account &middot; Runs locally — nothing is uploaded.</p>
+          <button class="btn primary wide trybtn" id="tryNowBtn" type="button" data-i18n="tryNow">Try it now — add your file ↓</button>
           <div class="compatbox" data-i18n="compatnote"><strong>Compatibility</strong><ul><li><span class="compat-ok">✓</span> <strong>X2D</strong> — tested</li><li><span class="compat-maybe">◐</span> <strong>P2S and H series</strong> — should work, but untested. They use the same nozzle-wiping system as the X2D — please supervise the first cleaning.</li><li class="compat-no"><span>✕</span> <strong>X1, P1 and A1 series</strong> — not supported. Compatibility for them may be worked on in the future.</li></ul></div>
         </div>
         <figure class="demo">
@@ -676,7 +670,6 @@
         </figure>
       </div>
 
-      <!-- How to use -->
       <section class="card howto" aria-labelledby="howtoTitle">
         <h2 id="howtoTitle" data-i18n="howtoTitle">How to use</h2>
         <p class="howto-sub" data-i18n="howtoSub">Four steps, about a minute — the first two happen in your slicer.</p>
@@ -724,7 +717,6 @@
         </details>
       </section>
 
-      <!-- Test print -->
       <section class="card testprint" aria-labelledby="testTitle">
         <h2 id="testTitle" data-i18n="testTitle">Try it with a test print</h2>
         <p class="test-sub" data-i18n="testSub">A small part (66 × 46 mm, about 15–20 min) full of short moves and retracts — exactly what collects material on the nozzle tip. Slice it yourself, so it matches your printer and filament.</p>
@@ -741,7 +733,6 @@
         </div>
       </section>
 
-      <!-- Step 1 -->
       <section class="card">
         <h2><span class="step">1</span><span data-i18n="step1Title">Add your sliced .gcode.3mf file</span></h2>
         <div class="status loadstatus" id="loadStatus" role="status" aria-live="polite">
@@ -762,8 +753,7 @@
             <div class="small" data-i18n="dropReplace">Drop another file or click to replace it</div>
           </div>
         </div>
-        <!-- Browsers don't reliably filter compound extensions, so .3mf keeps
-             the picker working; loadFile() enforces .gcode.3mf only. -->
+        
         <input type="file" id="file" accept=".gcode.3mf,.3mf" hidden />
         <div class="fileinfo" id="fileinfo">
           <dl>
@@ -783,7 +773,6 @@
         <button class="btn" id="copyDebug" type="button" style="margin-top:10px" data-i18n="copyDetails">Copy details</button>
       </details>
 
-      <!-- Step 2 -->
       <section class="card">
         <h2><span class="step">2</span><span data-i18n="step2Title">Choose how often to clean</span></h2>
         <div class="nozzleinfo" id="nozzleInfo">Printer, nozzles and filaments appear here after you add a file.</div>
@@ -868,7 +857,6 @@
         </details>
       </section>
 
-      <!-- Step 3 -->
       <section class="card" id="resultCard">
         <h2><span class="step">3</span><span data-i18n="step3Title">Download your print file</span></h2>
         <div class="status" id="status">
@@ -934,7 +922,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             <span data-i18n="githubText">BlobGuard on GitHub</span>
           </a>
-          <span class="version">v1.3.4</span>
+          <span class="version">v1.3.5</span>
         </div>
         <p class="footmeta" data-i18n="footMeta">Not affiliated with Bambu Lab. &middot; <a href="https://github.com/FrittenFritz/blobguard/issues" target="_blank" rel="noopener noreferrer">Report an issue</a><br />
         Privacy: your file never leaves your browser — only anonymous, cookie-free page-view and button counts are recorded.</p>
@@ -952,7 +940,6 @@
       var figure = frame.parentNode;
       var desktop = window.matchMedia("(min-width: 761px)");
 
-      /* Lightbox (desktop only): the frame moves into a dimmed overlay. */
       var lightbox = document.createElement("div");
       lightbox.className = "demo-lightbox";
       lightbox.hidden = true;
@@ -976,7 +963,7 @@
       var lightboxOpen = false;
 
       function openLightbox(){
-        /* Keep the intro layout stable behind the overlay. */
+         
         figure.style.height = frame.offsetHeight + "px";
         lightbox.appendChild(frame);
         lightbox.hidden = false;
@@ -1004,7 +991,7 @@
         if (!lightboxOpen) return;
         if (e.key === "Escape") { closeLightbox(); return; }
         if (e.key === "Tab") {
-          /* Keep focus inside the dialog: close button and video controls. */
+           
           var focusables = [closeBtn, video];
           var i = focusables.indexOf(document.activeElement);
           e.preventDefault();
@@ -1023,10 +1010,10 @@
         video.controls = true;
         var start = function(){
           var p = video.play();
-          if (p && p.catch) p.catch(function(){ /* controls stay available */ });
+          if (p && p.catch) p.catch(function(){   });
         };
         if (video.src) { start(); return; }
-        /* Video data lives in a separate file so it only loads on play. */
+         
         var sc = document.createElement("script");
         sc.src = "assets/demo-video.js";
         sc.onload = function(){
@@ -1044,10 +1031,6 @@
       "use strict";
       var $ = function(id){ return document.getElementById(id); };
 
-      /* GoatCounter events (file loaded / download clicked). Invisible,
-         no cookies. Analytics must never block the tool: every failure
-         is swallowed, and if the counter script is still loading (or
-         blocked) the event retries briefly, then gives up silently. */
       function trackEvent(name, title){
         var attempts = 0;
         (function send(){
@@ -1062,12 +1045,7 @@
           if (++attempts <= 20) setTimeout(send, 250);
         })();
       }
-      /* ---------- Internationalization (EN / DE) ----------
-         Every user-facing text goes through this table. Static HTML
-         carries data-i18n keys (English original captured at init,
-         German from I18N.de); dynamic texts use t()/tp() with both
-         languages below. Generated G-code comments deliberately stay
-         English ASCII (see wipeBlockLines) whatever the UI language. */
+      
       var LANG_KEY = "blobguard-lang";
       var currentLang = "en";
       var I18N = {
@@ -1263,6 +1241,7 @@
           introTitle: "Stoppe Düsen-Blobs, bevor sie den Druck ruinieren.",
           introLede: "Funktioniert mit <strong>jedem Filament</strong> — ziehe deine geslicte <strong>.gcode.3mf</strong>-Datei hinein, wähle ein Reinigungsintervall und lade sie druckfertig wieder herunter. Besonders nützlich bei fasergefüllten Filamenten (Carbon, Glas) und langen Drucken, bei denen sich langsam Material an der Düsenspitze aufbaut.",
           trustline: "Kostenlos &middot; Kein Konto &middot; Läuft lokal — nichts wird hochgeladen.",
+          tryNow: "Jetzt testen — Datei hinzufügen ↓",
           compatnote: "<strong>Kompatibilität</strong><ul><li><span class=\"compat-ok\">✓</span> <strong>X2D</strong> — getestet</li><li><span class=\"compat-maybe\">◐</span> <strong>P2S und H-Serie</strong> — sollten funktionieren, aber ungetestet. Sie nutzen dasselbe Düsenreinigungssystem wie der X2D — bitte die erste Reinigung beaufsichtigen.</li><li class=\"compat-no\"><span>✕</span> <strong>X1-, P1- und A1-Serie</strong> — nicht unterstützt. Eventuell wird in Zukunft noch an ihrer Kompatibilität gearbeitet.</li></ul>",
           demoVideoAria: "Demovideo: eine komplette BlobGuard-Düsenreinigung während eines Drucks",
           demoPlayAria: "Demovideo abspielen, 1 Minute",
@@ -1553,12 +1532,10 @@
         return t(key + (n === 1 ? "_one" : "_other"),
                  Object.assign({ n: n }, params || {}));
       }
-      /* UI nozzle names (nozzleName() stays English for G-code). */
+       
       function nozzleNameUI(n){ return t(n === 1 ? "auxNozzle" : "mainNozzle"); }
       function nozzleShortUI(n){ return t(n === 1 ? "auxShort" : "mainShort"); }
-      /* A message is a plain string or {key, params}; params may carry
-         nozzleIdx / activeIdx instead of a baked-in nozzle name so the
-         text re-renders correctly after a language switch. */
+      
       function msgText(msg){
         if (msg == null) return "";
         if (typeof msg === "string") return msg;
@@ -1590,25 +1567,25 @@
       }
       setNumberFormats();
 
-      var source = null;            // set to "gcode" once a file is loaded
-      var layers = [];              // Layer mit timeRaw / featureRaw, time = skaliert
+      var source = null;            
+      var layers = [];              
       var cleanings = [];
       var summary = null;
       var overheadStart = null, overheadEnd = null;
       var resultWarnings = [];
-      var slicerTimeFromFile = null; // Sekunden, aus G-Code-Header / M73
-      var calibSource = null;        // "auto" | "manual" | null
-      var lastFile = null;           // {name, kind, bytes, gcodeBytes, plateEntry}
-      var nozzleInfo = null;         // detected nozzles (G-code) or null
-      var primeTowerInfo = null;     // detected prime/wipe tower, or null
-      var nozzleMode = "main";       // "main" | "aux" | "both" (default: main)
-      var returnTempAuto = { 0:null, 1:null };     // {value, source} detected from file
-      var wipeTempManual = { 0:false, 1:false };   // user overrode the auto wipe temp
-      var wipeTempAuto = { 0:null, 1:null };       // {value, base, typeLabel, source} by filament type
+      var slicerTimeFromFile = null; 
+      var calibSource = null;        
+      var lastFile = null;           
+      var nozzleInfo = null;         
+      var primeTowerInfo = null;     
+      var nozzleMode = "main";       
+      var returnTempAuto = { 0:null, 1:null };     
+      var wipeTempManual = { 0:false, 1:false };   
+      var wipeTempAuto = { 0:null, 1:null };       
       var runToken = 0;
-      var lastFileInfoData = null;  // {name, size, layerCount, slicerTime}
-      var lastErrorState = null;    // {msg, debugText, targetId}
-      var lastSuccessData = null;   // {outName, inserted, late}
+      var lastFileInfoData = null;  
+      var lastErrorState = null;    
+      var lastSuccessData = null;   
       var debounceTimer = null;
 
       var FEATURES = [
@@ -1637,7 +1614,6 @@
         b.featureRaw[cat] = (b.featureRaw[cat] || 0) + t;
       }
 
-      /* ---------- Formatting ---------- */
       function fmtDur(sec){
         sec = Math.max(0, Math.round(sec));
         var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
@@ -1661,9 +1637,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
       }
-      /* File-loading progress at the top of the Step 1 box, under its
-         heading — shown from the moment a file is picked, not only
-         once analyzing starts. The download box keeps its own bar. */
+      
       function showLoadProgress(text, value){
         $("loadStatus").classList.add("show");
         $("loadStatusText").textContent = text;
@@ -1673,9 +1647,7 @@
         $("loadStatus").classList.remove("show");
         $("loadProgress").value = 0;
       }
-      /* Errors appear where they happened: file problems under the
-         drop zone, download problems inside the download box. The
-         technical-details box moves along with the error. */
+      
       function showError(msg, debugText, targetId, opts){
         var target = $(targetId || "error") || $("error");
         lastErrorState = msg
@@ -1733,24 +1705,11 @@
         return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
       }
 
-      /* ---------- Settings ---------- */
       function num(id, fallback){
         var v = parseFloat(String($(id).value).replace(",", "."));
         return isFinite(v) ? v : fallback;
       }
-      /* Cleaning-time estimate per nozzle/filament, only for the
-         total-time display. Moves, wipes and priming take a fixed
-         base (~25 s, ~15 s without the final hot wipe); cooling to
-         the wipe temperature and reheating scale with the
-         temperature drop (printing temp − wipe temp). Calibrated
-         on a measured PLA cleaning: Δ55 °C (220 → 165 °C) took
-         ~60 s total, so the thermal part is 35 s / 55 °C ≈
-         0.64 s per °C. E.g. PETG-CF Δ40 °C (250 → 210 °C) ≈ 50 s.
-         Because the wipe temperature is derived per filament type
-         (see WIPE_SPECIFIC / WIPE_BASE below), the estimate adapts
-         to every recognised material — PVA Δ40 °C, ABS Δ45 °C,
-         PPS-CF Δ50 °C and so on. Unknown temperatures fall back
-         to the standard Δ45 °C. */
+      
       function cleanEstimateSec(returnTemp, wipeTemp, finalWipeOn){
         var delta = (returnTemp > 0 && wipeTemp > 0 && returnTemp > wipeTemp)
           ? returnTemp - wipeTemp : 45;
@@ -1761,11 +1720,7 @@
       }
       function settings(){
         var calib = Math.max(0, num("calibH", 0))*3600 + Math.max(0, num("calibM", 0))*60;
-        /* The final hot wipe is the core of the proven cleaning
-           method (cold wipe, reheat, prime, retract, hot wipe,
-           immediate return) and is always on — switching it off
-           brings back the heat-up ooze strand it removes, so
-           there is deliberately no setting for it. */
+        
         var finalWipeOn = true;
         var estMain = cleanEstimateSec(
           returnTempAuto[0] ? returnTempAuto[0].value : 0,
@@ -1791,9 +1746,7 @@
           returnTempAux: returnTempAuto[1] ? returnTempAuto[1].value : 0,
           wipePasses: Math.max(1, Math.min(10, Math.round(num("wipePasses", 1)))),
           partFan: $("partFan") ? !!$("partFan").checked : true,
-          /* Fixed at 100 %: a lower speed only slows the cool-down
-             (and invalidates the time estimate) without any gain
-             at the cleaning station, so there is no speed setting. */
+          
           partFanSpeed: 100,
           finalWipe: finalWipeOn,
           primeTowerAuto: $("primeTowerAuto") ? !!$("primeTowerAuto").checked : true,
@@ -1809,8 +1762,7 @@
       function cleanDurFor(s, nozzle){
         return nozzle === 1 ? s.cleanDurAux : s.cleanDurMain;
       }
-      /* "~50 s each (Δ40 °C)", or per nozzle when both nozzles are
-         cleaned with different filaments/temperature drops. */
+      
       function cleanEstimateLabel(s, counts){
         var dual = !!(nozzleInfo && nozzleInfo.dual);
         if (dual && counts[0] && counts[1] &&
@@ -1826,8 +1778,7 @@
           delta: nf0.format(n === 1 ? s.cleanDeltaAux : s.cleanDeltaMain) });
       }
 
-      /* ---------- Motion model (trapezoidal profile) ---------- */
-      var JUNCTION_DEV = 0.05; // mm, corner-speed approximation
+      var JUNCTION_DEV = 0.05; 
       function segTime(len, vEntry, vExit, vMax, accel){
         if (!(len > 0) || !(vMax > 0)) return 0;
         accel = Math.max(50, accel);
@@ -1840,10 +1791,10 @@
         var vPeak = Math.sqrt(Math.max(0, (2*accel*len + vEntry*vEntry + vExit*vExit)/2));
         return (vPeak-vEntry)/accel + (vPeak-vExit)/accel;
       }
-      /* Corner speed factor from the direction change */
+       
       function cornerK(dot){
         dot = Math.max(-1, Math.min(1, dot));
-        var cosHalf = Math.sqrt((1+dot)/2); // cos(phi/2)
+        var cosHalf = Math.sqrt((1+dot)/2); 
         if (cosHalf >= 0.9999) return 60;
         return Math.min(60, Math.sqrt(cosHalf/(1-cosHalf)));
       }
@@ -1853,10 +1804,6 @@
         return v;
       }
 
-      /* ---------- G-code: feature comments ---------- */
-      /* Prime tower (Bambu/Orca) = wipe tower (Prusa/Orca): the sacrificial
-         tower a nozzle primes on after a filament/nozzle change. Feature
-         comments spell it "; FEATURE: Prime tower" / ";TYPE:Wipe tower". */
       function isPrimeTowerFeature(name){
         return /prime[ _-]?tower|wipe[ _-]?tower/i.test(String(name || ""));
       }
@@ -1901,8 +1848,6 @@
         return false;
       }
 
-
-      /* ---------- Read ZIP (.gcode.3mf) & rewrite with modified G-code ---------- */
       function zip64ExtraValues(extra){
         var vals = [], p = 0;
         var view = new DataView(extra.buffer, extra.byteOffset, extra.byteLength);
@@ -1922,7 +1867,7 @@
         var dec = new TextDecoder("utf-8");
         function decodeName(u8){
           var s = dec.decode(u8);
-          // Names without the UTF-8 flag may be CP437/latin1; ASCII stays the same
+          
           if (s.indexOf("\uFFFD") >= 0){
             s = "";
             for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
@@ -1941,7 +1886,7 @@
           var cdOff = view.getUint32(eocd+16, true);
           var commentLen = view.getUint16(eocd+20, true);
           comment = bytes.subarray(eocd+22, eocd+22+commentLen);
-          // ZIP64: echte Werte stehen im ZIP64-EOCD (Locator direkt davor)
+          
           if (count === 0xFFFF || cdSize === 0xFFFFFFFF || cdOff === 0xFFFFFFFF){
             var loc = eocd - 20;
             if (loc >= 0 && view.getUint32(loc, true) === 0x07064b50){
@@ -1958,7 +1903,7 @@
               }
             }
           }
-          // Manche Schreiber haengen Bytes vor das ZIP: Offsets dann verschoben
+          
           var shift = eocd - cdSize - cdOff;
           if (!(cdOff + shift >= 0 && cdOff + shift + 4 <= bytes.length &&
                 view.getUint32(cdOff + shift, true) === 0x02014b50)) shift = 0;
@@ -1986,7 +1931,7 @@
               extraCentral: bytes.subarray(p+46+nameLen, p+46+nameLen+extraLen),
               comment: bytes.subarray(p+46+nameLen+extraLen, p+46+nameLen+extraLen+eCommentLen)
             };
-            // ZIP64-Extra: Reihenfolge uncomp, comp, localOff (nur Platzhalter-Felder)
+            
             if (entry.uncompSize === 0xFFFFFFFF || entry.compSize === 0xFFFFFFFF ||
                 entry.localOff === 0xFFFFFFFF){
               var zvals = zip64ExtraValues(entry.extraCentral), zi = 0;
@@ -2008,7 +1953,7 @@
               var lExtraLen = view.getUint16(lp+28, true);
               entry.localExtra = bytes.subarray(lp+30+lNameLen, lp+30+lNameLen+lExtraLen);
               entry.dataStart = lp + 30 + lNameLen + lExtraLen;
-              // Local sizes as fallback if the central directory reports 0
+              
               if (!entry.compSize && !(entry.flags & 0x0008))
                 entry.compSize = view.getUint32(lp+18, true);
               if (!entry.uncompSize && !(entry.flags & 0x0008))
@@ -2019,7 +1964,7 @@
           }
         }
         if (!entries.length){
-          // Fallback: lokale ZIP-Header der Reihe nach scannen
+          
           var q = 0;
           while (q + 30 <= bytes.length){
             if (view.getUint32(q, true) !== 0x04034b50){ q++; continue; }
@@ -2040,7 +1985,7 @@
               localExtra: bytes.subarray(q+30+nLen, q+30+nLen+xLen),
               dataStart: q + 30 + nLen + xLen
             });
-            if (!cSize) break; // ohne Groesse ist das Datenende unbekannt
+            if (!cSize) break; 
             q = q + 30 + nLen + xLen + cSize;
           }
         }
@@ -2078,7 +2023,7 @@
           crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xFF];
         return (crc ^ -1) >>> 0;
       }
-      /* MD5 (for plate_*.gcode.md5 in the .gcode.3mf) */
+       
       function md5Hex(bytes){
         var S = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
                  5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
@@ -2150,8 +2095,7 @@
           return out;
         }catch(e){ return null; }
       }
-      /* Rewrite ZIP: keep all entries byte-identical,
-         nur der Platten-G-Code (und seine .md5) wird ersetzt. */
+      
       async function buildModified3mf(zipBytes, plateEntryName, newGcodeBytes){
         var parsed = parseZipEntries(zipBytes);
         var md5Names = [plateEntryName + ".md5",
@@ -2194,7 +2138,7 @@
             uncompSize = entry.uncompSize;
             compData = zipBytes.subarray(entry.dataStart, entry.dataStart + entry.compSize);
           }
-          var flags = entry.flags & ~0x0008; // no data descriptor, sizes are in the header
+          var flags = entry.flags & ~0x0008; 
           var localExtra = stripZip64Extra(entry.localExtra);
           var versionNeed = Math.max(entry.versionNeed, method === 8 ? 20 : 10);
           var localOff = offset;
@@ -2278,12 +2222,6 @@
         return out;
       }
 
-      /* ---------- Dual-nozzle detection (main / AUX) ----------
-         Nozzle identity inside the program: 0 = main nozzle, 1 = AUX nozzle.
-         The G-code may address temperatures by physical hotend index
-         (M104 ... T0/T1); on the X2D that mapping is reversed
-         (physical_extruder_map = 1,0), so it is derived from the file
-         (explicit map, filament_map, printer model) instead of assumed. */
       function nozzleName(n){ return n === 1 ? "AUX nozzle" : "Main nozzle"; }
       function nozzleShort(n){ return n === 1 ? "AUX" : "Main"; }
       function parseWordsGlobal(code, from){
@@ -2316,10 +2254,7 @@
           return p.trim().replace(/^"+|"+$/g, "").trim();
         }).filter(function(p){ return p.length > 0; });
       }
-      /* Same, but empty entries keep their position: per-filament
-         temperature lists are indexed by filament id, so dropping
-         an empty/nil entry would shift every following filament's
-         temperature onto the wrong nozzle. */
+      
       function splitMetaListKeep(v){
         if (v == null) return [];
         v = String(v).trim();
@@ -2369,9 +2304,7 @@
                       key === "print_temperature" || key === "printing_temperature" ||
                       key === "filament_temperature" || key === "extruder_temperature") &&
                      !meta.nozzleTemps.length){
-              // Per-filament list (Bambu/Orca nozzle_temperature, Prusa
-              // temperature). Keep positions: a nil/0 entry must not shift
-              // the following filaments onto the wrong nozzle.
+              
               meta.nozzleTemps = splitMetaListKeep(val).map(function(x){
                 var v = parseFloat(x); return isFinite(v) ? v : null;
               });
@@ -2390,14 +2323,12 @@
             else if ((key === "support_filament" || key === "support_interface_filament") &&
                      meta.supportFilament == null){
               var sf = parseInt(val, 10);
-              if (isFinite(sf) && sf > 0) meta.supportFilament = sf - 1; // 1-based in config
+              if (isFinite(sf) && sf > 0) meta.supportFilament = sf - 1; 
             }
             else if ((key === "enable_prime_tower" || key === "enable_wipe_tower" ||
                       key === "prime_tower_enable" || key === "wipe_tower_enable" ||
                       key === "wipe_tower") && meta.primeTowerConfig == null){
-              // Slicer switch for the tower (Bambu/Orca enable_prime_tower,
-              // Prusa wipe_tower). Geometry keys (prime_tower_width/x/y)
-              // deliberately do not count: they exist even when it is off.
+              
               var pv = val.replace(/^"+|"+$/g, "").trim().toLowerCase();
               if (pv === "1" || pv === "true" || pv === "yes" || pv === "on"){
                 meta.primeTowerConfig = true; meta.primeTowerConfigKey = key;
@@ -2406,7 +2337,7 @@
               }
             }
           }
-        }catch(e){ /* metadata is best-effort */ }
+        }catch(e){   }
         return meta;
       }
       function filamentNozzleFromMap(meta){
@@ -2415,27 +2346,20 @@
         var oneBased = vals.every(function(v){ return v === 1 || v === 2; });
         var zeroBased = vals.every(function(v){ return v === 0 || v === 1; });
         vals.forEach(function(v, idx){
-          if (oneBased) map[idx] = v - 1;       // 1 = main, 2 = AUX (Bambu filament_map)
-          else if (zeroBased) map[idx] = v;     // 0 = main, 1 = AUX
+          if (oneBased) map[idx] = v - 1;       
+          else if (zeroBased) map[idx] = v;     
         });
         return map;
       }
       function physicalMapFor(meta){
         if (meta && meta.physicalMap) return meta.physicalMap.slice();
         var printer = ((meta && meta.printer) || "").toUpperCase();
-        // X2D (and H2D): logical main/AUX map to physical hotends in reverse
-        // (physical_extruder_map = 1,0; M104 T addresses the physical hotend).
+        
         if (printer.indexOf("X2D") >= 0 || printer.indexOf("H2D") >= 0 ||
             printer.indexOf("H2C") >= 0) return [1, 0];
         return [0, 1];
       }
-      /* Is the logical->physical hotend mapping actually known, or
-         only assumed? Known = explicit physical_extruder_map in the
-         file, or a recognised dual-nozzle Bambu model (reversed
-         mapping above). On an unknown dual printer the assumed
-         [0,1] could address the OTHER nozzle with M104 T, so
-         physical addressing is then omitted entirely and only the
-         plain active-nozzle commands are used (see wipeBlockLines). */
+      
       function physicalMapConfirmed(meta){
         if (meta && meta.physicalMap) return true;
         var printer = ((meta && meta.printer) || "").toUpperCase();
@@ -2457,18 +2381,7 @@
           usedFilaments: { 0:{}, 1:{} },
           evidence: {},
           inToolchange: false,
-          /* Nozzle-safety state (audited 2026-12-23): a cleaning
-             block may only be inserted while the selected nozzle
-             is CONFIRMED active. M620 staging and filament_id /
-             extruder_id comments announce the next nozzle before
-             the physical switch (T<filament> / M1020, ended by
-             M621), so they set switchUnconfirmed instead of
-             counting as proof. A selection that cannot be
-             attributed to a nozzle at all (unmapped filament)
-             sets nozzleAmbiguous. Both block insertion; the
-             cleaning then waits for the nozzle's next confirmed
-             activation, or the download is refused as missing —
-             it never runs on a guess. */
+          
           pendingNozzle: null, pendingFilament: null,
           switchUnconfirmed: false, nozzleAmbiguous: false,
           selections: 0
@@ -2478,27 +2391,21 @@
         if (filament == null || nozzle == null) return;
         if (tr.filamentNozzle[filament] == null) tr.filamentNozzle[filament] = nozzle;
         else if (tr.filamentNozzle[filament] !== nozzle)
-          delete tr.filamentNozzle[filament]; // filament moved between nozzles: ambiguous
+          delete tr.filamentNozzle[filament]; 
       }
       function trackerSelect(tr, filament, nozzleHint, evidenceKey){
         var prevNozzle = tr.nozzle, prevFilament = tr.filament;
         if (filament != null) tr.filament = filament;
         var nozzle = null;
-        /* filament_map is the slicer's explicit filament->nozzle
-           assignment and wins over an H hint: H in T<filament>
-           H<hotend> / M1020 can be a physical hotend index (or
-           -1), so trusting it over the map could flip main/AUX. */
+        
         if (filament != null && tr.filamentNozzle[filament] != null)
           nozzle = tr.filamentNozzle[filament];
         else if (nozzleHint === 0 || nozzleHint === 1)
           nozzle = nozzleHint;
         else if (filament != null && filament <= 1 &&
                  !tr.filamentMapKnown && !tr.bambuDualModel)
-          nozzle = filament; // generic T0/T1 tool select (Prusa/Cura style)
-        /* On a Bambu dual printer T<n> is a FILAMENT id, not a
-           nozzle: without filament_map, T1 does not prove the AUX
-           nozzle (filament 1 can sit on the main nozzle via AMS),
-           so the selection stays ambiguous instead of guessed. */
+          nozzle = filament; 
+        
         if (nozzle != null && (nozzle === 0 || nozzle === 1)){
           tr.nozzle = nozzle;
           tr.switchUnconfirmed = false;
@@ -2516,9 +2423,7 @@
                  filamentChanged: prevFilament != null && tr.filament !== prevFilament,
                  prevNozzle: prevNozzle, prevFilament: prevFilament };
       }
-      /* A printing temperature must be plausible. 0 (heater off at print
-         end), idle/preheat values and nonsense are never a return
-         temperature and must not overwrite the last real one. */
+      
       function plausibleTemp(t){ return isFinite(t) && t >= 120 && t <= 350; }
       function trackerTemp(tr, temp, physT, sourceLabel, logicalNozzle){
         if ((physT === 0 || physT === 1) && tr.physMapConfirmed)
@@ -2527,13 +2432,11 @@
         var nozzle = tr.nozzle;
         if (logicalNozzle === 0 || logicalNozzle === 1) nozzle = logicalNozzle;
         else if (physT === 0 || physT === 1){
-          // Physical addressing with an unconfirmed mapping could
-          // attribute the other nozzle's temperature to this one.
+          
           if (!tr.physMapConfirmed) return;
           nozzle = tr.physMap[0] === physT ? 0 : 1;
         } else if (tr.switchUnconfirmed || tr.nozzleAmbiguous){
-          // Plain M104/M109 addresses the physically active nozzle,
-          // which is not yet (or not reliably) the tracked one.
+          
           return;
         }
         tr.temps[nozzle] = temp;
@@ -2556,13 +2459,12 @@
           trackerLearnFilament(tr, tr.filament, tr.nozzle);
         }
       }
-      /* Handle T / M1020 / M620 / M621 / M104 / M109 for nozzle tracking.
-         Returns a selection result for T/M1020, otherwise null. */
+      
       function trackerHandleCode(tr, code){
         var m;
         if ((m = code.match(/^T(\d+)\b/))){
           var t = parseInt(m[1], 10);
-          if (t >= 254) return null; // external spool pseudo-slot, no nozzle info
+          if (t >= 254) return null; 
           return trackerSelect(tr, t, null, "toolSelect");
         }
         if (/^M1020\b/.test(code)){
@@ -2572,8 +2474,7 @@
           return trackerSelect(tr, filament, nozzle, "m1020");
         }
         if (/^M620\.17\b/.test(code) || /^G383\b/.test(code)){
-          // Bambu dual-nozzle temperature set (M620.17 / G383): S = temp,
-          // H = logical nozzle or T = physical hotend, if present.
+          
           var cmdName = code.slice(0, code.indexOf(" ") > 0 ? code.indexOf(" ") : code.length);
           var wt = parseWordsGlobal(code, cmdName.length);
           var temp = plausibleTemp(wt.S) ? wt.S
@@ -2593,14 +2494,7 @@
           if (/^M620\s/.test(code) || code === "M620"){
             var w2 = parseWordsGlobal(code, 4);
             if (w2.S != null && Math.round(w2.S) < 254){
-              /* AMS/filament staging: this ANNOUNCES the next
-                 filament, the physical nozzle switch only follows
-                 via T<filament>/M1020 and ends with M621. The
-                 tracked nozzle flips here for attribution, but
-                 switchUnconfirmed blocks any cleaning insertion
-                 until the switch is confirmed — otherwise a
-                 layer marker between M620 and T would insert the
-                 block while the OLD nozzle is still active. */
+              
               var f = Math.round(w2.S);
               tr.filament = f;
               tr.inToolchange = true;
@@ -2620,9 +2514,7 @@
         }
         if (/^M621\b/.test(code)){
           tr.inToolchange = false;
-          /* End of the filament change: a staged, mapped nozzle
-             is now physically active. An unmapped staging stays
-             ambiguous until a resolvable selection appears. */
+          
           if (tr.pendingNozzle != null){
             tr.nozzle = tr.pendingNozzle;
             tr.switchUnconfirmed = false;
@@ -2634,7 +2526,7 @@
         if (/^M104\b/.test(code) || /^M109\b/.test(code)){
           var w3 = parseWordsGlobal(code, 4);
           var cmd104 = code.slice(0, 4);
-          // With or without T index, either word order, S or R target.
+          
           trackerTemp(tr, plausibleTemp(w3.S) ? w3.S : w3.R,
             (w3.T === 0 || w3.T === 1) ? w3.T : null,
             cmd104 + (w3.T === 0 || w3.T === 1 ? " T" + w3.T : ""));
@@ -2644,12 +2536,7 @@
       }
       function trackerHandleComment(tr, comment){
         var m;
-        /* Anchored at the comment start: config keys such as
-           "master_extruder_id = 1" or "print_extruder_id = 1,2"
-           must never flip the tracked nozzle. A comment also only
-           announces a nozzle, it does not prove the physical
-           switch happened, so a flip stays switchUnconfirmed
-           until T/M1020/M621 confirms it. */
+        
         if ((m = comment.match(/^filament[_ ]?id\s*[:=]?\s*(\d+)\b/i))){
           var f = parseInt(m[1], 10);
           if (f < 254){
@@ -2700,12 +2587,7 @@
         var label = t("filament", { n: f.id + 1 });
         return f.detail ? label + " · " + f.detail : label;
       }
-      /* Detected return (printing) temperature per nozzle, with source.
-         Priority: filament preset from the config block mapped through
-         the filament(s) actually used on that nozzle, then the
-         temperature that nozzle really extruded at, then first-layer
-         preset, then last/highest plausible command. Never 0, never a
-         guessed default: no plausible value -> null (download blocked). */
+      
       function metaTempForNozzle(meta, temps, filamentsForNozzle, dual){
         if (!temps || !temps.length) return null;
         var i, v;
@@ -2715,17 +2597,17 @@
         }
         if (temps.length === 1 && plausibleTemp(temps[0])) return temps[0];
         if (dual && temps.length === 2 && !filamentsForNozzle.length)
-          return null; // cannot attribute safely
+          return null; 
         return null;
       }
       function resolveReturnTemps(tr, filaments, used){
         var out = { 0:null, 1:null }, notes = [];
         [0,1].forEach(function(n){
-          if (used.indexOf(n) < 0) return; // only nozzles that extrude
+          if (used.indexOf(n) < 0) return; 
           var meta = tr.meta;
           var metaTemp = metaTempForNozzle(meta, meta.nozzleTemps,
                                            filaments[n], used.length > 1);
-          // Most-used temperature while this nozzle was extruding.
+          
           var hist = tr.extrudeTemps[n] || {}, best = null, bestCount = 0;
           Object.keys(hist).forEach(function(k){
             if (hist[k] > bestCount){ bestCount = hist[k]; best = parseFloat(k); }
@@ -2735,13 +2617,7 @@
             ? filaments[n].map(function(f){ return f.label; }).join(", ") : "";
           if (metaTemp != null && extrudeTemp != null &&
               Math.abs(extrudeTemp - metaTemp) > 10){
-            // The preset in the config and the temperature this
-            // nozzle actually extrudes at disagree (e.g. temperature
-            // changed in the slicer after choosing the preset, or a
-            // per-object override). Returning to the preset would
-            // print the rest of the layer at the wrong temperature
-            // until the file happens to re-assert it, so the real
-            // extruding temperature wins.
+            
             out[n] = { value: Math.round(extrudeTemp),
               source: "detected from the file: temperature this nozzle " +
                 "extrudes at (" + (tr.tempSource[n] || "M104/M109") +
@@ -2790,69 +2666,14 @@
         return { temps: out, notes: notes };
       }
 
-      /* ---------- Wipe temperature by filament type ----------
-         The blob must be solid enough to come off as a piece, but still
-         soft enough to release from the tip: too hot smears it into the
-         cleaning pad, too cold leaves a hard lump stuck to the nozzle.
-         Wipe temperature = average standard printing temperature for
-         the filament type (Bambu / generic standard ranges) minus
-         45 °C, for every popular filament family:
-           PLA (+CF/GF)   190-230 °C, avg 210 -> wipe 165 °C
-           PETG           230-260 °C, avg 245 -> wipe 200 °C
-           PETG-CF/GF     240-270 °C, avg 255 -> wipe 210 °C
-           PET, PCTG, CPE 230-260 °C, avg 245 -> wipe 200 °C
-           PET-CF/GF      240-270 °C, avg 255 -> wipe 210 °C
-           ABS/ASA (+CF/GF) 240-270 °C, avg 255 -> wipe 210 °C
-           PC-ABS         240-270 °C, avg 255 -> wipe 210 °C
-           TPU            220-240 °C, avg 230 -> wipe 185 °C
-           TPE            200-230 °C, avg 215 -> wipe 170 °C
-           TPC            230-260 °C, avg 245 -> wipe 200 °C
-           SEBS/SBS       210-240 °C, avg 225 -> wipe 180 °C
-           PA/PAHT (+CF/GF) 260-290 °C, avg 275 -> wipe 230 °C
-           PA6, PA12      240-270 °C, avg 255 -> wipe 210 °C
-           PA6-CF/GF      260-290 °C, avg 275 -> wipe 230 °C
-           PA12-CF/GF, PA66 250-280 °C, avg 265 -> wipe 220 °C
-           PA11           230-260 °C, avg 245 -> wipe 200 °C
-           PPA (+CF/GF)   280-310 °C, avg 295 -> wipe 250 °C
-           PC             260-280 °C, avg 270 -> wipe 225 °C
-           PC-CF/GF       260-290 °C, avg 275 -> wipe 230 °C
-           PP             220-250 °C, avg 235 -> wipe 190 °C
-           PP-CF/GF       230-260 °C, avg 245 -> wipe 200 °C
-           PPS            300-340 °C, avg 320 -> wipe 275 °C
-           PPS-CF/GF      310-340 °C, avg 325 -> wipe 280 °C
-           PEI (Ultem)    330-370 °C, avg 350 -> wipe 305 °C
-           PEKK           340-380 °C, avg 360 -> wipe 315 °C
-           PEEK           360-420 °C, avg 390 -> wipe 345 °C
-           PSU/PPSU       340-380 °C, avg 360 -> wipe 315 °C
-           HIPS           230-260 °C, avg 245 -> wipe 200 °C
-           PVA, BVOH, PVB 190-220 °C, avg 205 -> wipe 160 °C
-           PMMA           230-260 °C, avg 245 -> wipe 200 °C
-           POM            210-240 °C, avg 225 -> wipe 180 °C
-           HDPE           220-260 °C, avg 240 -> wipe 195 °C
-           Support for PA/PET   260-290 °C, avg 275 -> wipe 230 °C
-           Support for ABS/ASA  240-270 °C, avg 255 -> wipe 210 °C
-         Support for PLA/PETG is the exception: capped at 170 °C, below
-         its ~185 °C melt point. Generic support and unknown types
-         fall back to the file's printing temperature minus 45 °C.
-         The result is always capped below the actual printing
-         temperature (at least 10 °C under it), so a cool-printed
-         material is never heated up to wipe it. The cleaning-time
-         estimate follows automatically: it scales with the
-         temperature drop (printing temp - wipe temp) per filament. */
       var FIBER_HINT = /(?:\bCF(?![A-Z])|\bGF(?![A-Z])|CARBON|GLASS[ -]?FIB)/;
-      /* Specific types first, matched against type + preset name
-         together: the subtype/fiber hint may only be in the preset
-         name ("Bambu PETG-CF") while the type just says PETG.
-         [key, label, wipe °C, pattern, std low, std high, std avg,
-          fiber label base (optional: label becomes base-CF / base-GF)]
-         Order matters, first match wins; wipe = std avg - 45. */
+      
       var WIPE_SPECIFIC = [
-        // Soluble / breakaway support materials, also sold standalone.
+        
         ["pva", "PVA", 160, /\bPVA(?![A-Z])/, 190, 220, 205],
         ["bvoh", "BVOH", 160, /\bBVOH\b/, 190, 220, 205],
         ["hips", "HIPS", 200, /\bHIPS\b/, 230, 260, 245],
-        // Support filaments: "Support for PLA/PETG" is support, not
-        // PLA/PETG. Support W = PLA/PETG support, Support G = PA/PET.
+        
         ["support-pla-petg", "Support for PLA/PETG", 170,
          /\bSUPPORT\b.*\b(?:PLA|PETG)(?![A-Z])|\bSUPPORT[ -]?W\b/,
          null, null, null],
@@ -2861,9 +2682,9 @@
          260, 290, 275],
         ["support-abs-asa", "Support for ABS/ASA", 210,
          /\bSUPPORT\b.*\b(?:ABS|ASA)(?![A-Z])/, 240, 270, 255],
-        // Generic support: no standard range, use print temp - 45.
+        
         ["support", "Support", null, /\bSUPPORT\b/, null, null, null],
-        // High-temperature engineering filaments.
+        
         ["ppsu", "PSU/PPSU", 315, /\bPPSU\b|\bPSU(?![A-Z])/, 340, 380, 360],
         ["peek", "PEEK", 345, /\bPEEK(?![A-Z])/, 360, 420, 390],
         ["pekk", "PEKK", 315, /\bPEKK(?![A-Z])/, 340, 380, 360],
@@ -2871,8 +2692,7 @@
         ["pps-fiber", "PPS-CF", 280,
          /\bPPS\b.*(?:\bCF(?![A-Z])|\bGF(?![A-Z])|CARBON|GLASS[ -]?FIB)/,
          310, 340, 325, "PPS"],
-        // Polyamides: PPA and PAHT print hotter than plain PA, the
-        // PA6/PA12/PA66/PA11 subtypes cooler; fiber grades hotter.
+        
         ["ppa", "PPA", 250, /\bPPA(?![A-Z])/, 280, 310, 295],
         ["paht", "PAHT", 230, /\bPAHT(?![A-Z])/, 260, 290, 275],
         ["pa12-fiber", "PA12-CF", 220,
@@ -2889,7 +2709,7 @@
          230, 260, 245],
         ["pa6", "PA6", 210, /\bPA[ -]?6(?![0-9A-Z])|\bNYLON[ -]?6(?![0-9])\b/,
          240, 270, 255],
-        // Blends and fiber grades that print hotter than their base.
+        
         ["pc-abs", "PC-ABS", 210, /\bPC[-/ ]?ABS\b|\bABS[-/ ]?PC\b/,
          240, 270, 255],
         ["petg-fiber", "PETG-CF", 210,
@@ -2904,14 +2724,11 @@
         ["pp-fiber", "PP-CF", 200,
          /\bPP\b.*(?:\bCF(?![A-Z])|\bGF(?![A-Z])|CARBON|GLASS[ -]?FIB)/,
          230, 260, 245, "PP"],
-        // Copolyesters that must not be read as PC or PET.
+        
         ["pctg", "PCTG", 200, /\bPCTG(?![A-Z])/, 230, 260, 245],
         ["cpe", "CPE", 200, /\bCPE(?![A-Z])/, 230, 260, 245]
       ];
-      /* Base materials: trust the declared type first, then the
-         preset name. Fiber variants without their own hotter range
-         (PLA-CF, ABS-GF, ASA-CF, PA-CF, ...) keep the base range
-         and only gain the -CF/-GF label in wipeRuleResult(). */
+      
       var WIPE_BASE = [
         ["pla", "PLA", 165, /\bPLA(?![A-Z])|\bHTPLA\b/, 190, 230, 210],
         ["petg", "PETG", 200, /PETG/, 230, 260, 245],
@@ -2937,12 +2754,12 @@
         var gf = /\bGF(?![A-Z])|GLASS[ -]?FIB/.test(both) &&
                  !/\bCF(?![A-Z])|CARBON/.test(both);
         if (rule[7]){
-          // Fiber grade with its own range: PETG-CF, PC-GF, ...
+          
           key = rule[7].toLowerCase() + (gf ? "-gf" : "-cf");
           label = rule[7] + (gf ? "-GF" : "-CF");
         } else if (rule[2] != null && FIBER_HINT.test(both) &&
                    !/^(support|pva|bvoh|hips)/.test(key)){
-          // Fiber variant on the base range: PLA-CF, ABS-GF, PA-CF...
+          
           key += gf ? "-gf" : "-cf";
           label += gf ? "-GF" : "-CF";
         }
@@ -2954,13 +2771,12 @@
         var n = String(name || "").toUpperCase();
         var both = t + " " + n;
         var i, j;
-        // Specific types (support, soluble, subtypes, fiber grades)
-        // from type + name together.
+        
         for (i = 0; i < WIPE_SPECIFIC.length; i++){
           if (WIPE_SPECIFIC[i][3].test(both))
             return wipeRuleResult(WIPE_SPECIFIC[i], both);
         }
-        // Base material: trust the declared type first, then the name.
+        
         var haystacks = [t, n];
         for (i = 0; i < haystacks.length; i++){
           if (!haystacks[i]) continue;
@@ -2972,9 +2788,7 @@
         return { key: "unknown", label: "Unknown", wipeTemp: null,
                  stdLow: null, stdHigh: null, stdAvg: null };
       }
-      /* Wipe value for a base temperature (null = unknown type) at a given
-         printing temperature. Unknown: print - 45 °C. Known: the type's
-         value, capped at least 10 °C below the printing temperature. */
+      
       function wipeValueFor(base, printTemp){
         if (!plausibleTemp(printTemp))
           return base != null ? Math.round(base) : null;
@@ -2990,7 +2804,7 @@
         var printTemp = plausibleTemp(d.printTemp) ? Math.round(d.printTemp) : null;
         var text;
         if (d.base == null){
-          // Unknown type, or generic support without a standard range.
+          
           var typeText;
           if (d.typeLabel && d.typeLabel !== "Unknown"){
             typeText = d.typeLabel;
@@ -3012,8 +2826,7 @@
           if (d.capped && printTemp != null)
             text += tIn(lang, "wipeSourceCappedBelow", { temp: printTemp });
         } else {
-          // Support for PLA/PETG: no standard-average rule, capped
-          // below its ~185 °C melt point.
+          
           text = tIn(lang, "wipeSourceCappedSupport", {
             type: wipeTypeLabelUI(d, lang) });
           if (d.capped && printTemp != null)
@@ -3052,13 +2865,11 @@
           : "";
         return d;
       }
-      /* Auto wipe temperature per nozzle from the filament(s) used on it.
-         Several materials on one nozzle: the lowest wipe temperature
-         wins, so no filament is wiped hot enough to smear into the pad. */
+      
       function resolveWipeTemps(filaments, used, returnTemps){
         var out = { 0:null, 1:null };
         [0,1].forEach(function(n){
-          if (used.indexOf(n) < 0) return; // only nozzles that extrude
+          if (used.indexOf(n) < 0) return; 
           var printTemp = returnTemps && returnTemps[n]
             ? returnTemps[n].value : null;
           var list = filaments[n] || [];
@@ -3111,7 +2922,7 @@
           });
           filaments[n].sort(function(a, b){ return a.id - b.id; });
           if (!filaments[n].length && used.indexOf(n) >= 0){
-            // No filament id seen: fall back to metadata order / support hint.
+            
             var guess = null;
             if (n === 1 && tr.meta.supportFilament != null) guess = tr.meta.supportFilament;
             else if (tr.meta.filamentTypes.length > n) guess = n;
@@ -3160,22 +2971,12 @@
           if (s.nozzleMode === "both") return [0, 1];
           return [0];
         }
-        /* AUX-only files are blocked at load; never select AUX here. */
+         
         if (source === "gcode" && nozzleInfo && nozzleInfo.singleNozzle === 0)
           return [0];
         return [0];
       }
 
-      /* ---------- Wipe block insertion into G-code ---------- */
-      /* Generated G-code invariant (learned 2026-12-23): a very long
-         inline comment behind M109 (296 bytes incl. non-ASCII) can
-         overflow the printer firmware line buffer and the whole
-         command is dropped. So every generated command stands alone,
-         short and pure ASCII; comments are separate short ";" lines
-         only. This guard enforces it on every block, whatever the
-         callers above produced: inline comments are stripped,
-         non-ASCII is removed, long comment lines are wrapped, and a
-         command line of 100+ bytes is an error, never shipped. */
       function sanitizeGeneratedLines(lines){
         var out = [];
         (lines || []).forEach(function(line){
@@ -3210,10 +3011,7 @@
       function wipeBlockLines(layerNum, s, state, cleaning){
         var nozzle = cleaning && cleaning.nozzle != null ? cleaning.nozzle
           : (state.nozzle != null ? state.nozzle : 0);
-        /* Last line of defence: every command in this block
-           (plain M104/M109, G150.2/G150.1, E moves) acts on the
-           physically ACTIVE nozzle, so the block must never be
-           built for a nozzle that is not the active one. */
+        
         if (cleaning && cleaning.nozzle != null && state.nozzle != null &&
             cleaning.nozzle !== state.nozzle)
           throw i18nError("errInternalActiveNozzle",
@@ -3238,8 +3036,7 @@
           autoSource = "last temperature command for this nozzle in the G-code";
           var maxTemp = state.maxTemps && plausibleTemp(state.maxTemps[nozzle])
             ? state.maxTemps[nozzle] : 0;
-          // Idle nozzles are often cooled down / preheated below print
-          // temperature; returning to that would cold-extrude.
+          
           if (maxTemp > 0 && autoTemp < maxTemp - 30){
             autoTemp = maxTemp;
             autoSource = "highest temperature command for this nozzle in the G-code";
@@ -3255,75 +3052,20 @@
         if (!plausibleTemp(wipeTemp))
           throw i18nError("errNoWipeTemp",
             { nozzleIdx: nozzle, temp: wipeTemp });
-        // Never heat a nozzle up to (or above) its printing temperature
-        // just to wipe it: the wipe temperature stays below it. The auto
-        // value by filament type already guarantees this; this cap is the
-        // last line of defence for a manually entered value.
+        
         if (wipeTemp >= returnTemp) wipeTemp = returnTemp - 10;
         var phys = state.physMap && state.physMap[nozzle] != null
           ? state.physMap[nozzle] : nozzle;
-        // Temperature addressing — critical, learned from a failed
-        // test print: T-only commands (M104/M109 S<temp> T<physical>)
-        // cooled the nozzle but it never returned to printing
-        // temperature on the X2D. This block only ever runs while the
-        // cleaned nozzle is the ACTIVE nozzle, so the plain
-        // M104/M109 form — the form Bambu's own start/filament-change
-        // G-code uses for the printing nozzle — unambiguously targets
-        // it, and the waits (M109) use that form. On dual-nozzle
-        // printers the physical-hotend target is additionally set via
-        // M104 ... T<physical> so the firmware's per-hotend standby
-        // bookkeeping cannot restore the wipe temperature later.
-        // After the last wipe the printing temperature is only
-        // re-asserted with M104 (no wait): an M109 there would hold
-        // the hot nozzle still while the restored part fan dips the
-        // temperature, and it would ooze again before returning.
+        
         var dualPrinter = state.dual || nozzle === 1 ||
           /X2D|H2D|H2C/i.test(state.printer || "");
-        /* The physical-hotend M104 is only emitted when the
-           logical->physical mapping is confirmed (explicit
-           physical_extruder_map or recognised Bambu dual model).
-           With a merely assumed mapping it could set the OTHER
-           nozzle's temperature, so it is omitted and only the
-           plain active-nozzle commands address the cleaned
-           nozzle. */
+        
         var tSuffix = (dualPrinter && state.physMapConfirmed === true)
           ? " T" + phys : "";
-        // Wipe form. CRITICAL, learned from real test prints and
-        // community research (2026-12-23):
-        // (1) NEVER use bare G150 with a temperature parameter. It
-        // is not a single temperature-bound wipe — on the X2D it
-        // ran the firmware's full chaotic tip-clean routine
-        // instead: repeated tip cleaning and rubber-pad wipes
-        // (~4 rounds), heating to 180 °C and cooling to 150 °C in
-        // between, and even a toolhead homing before printing
-        // resumed. Research confirms bare G150 T... is a different
-        // (steel-plate scraping) routine, disputed in detail, and
-        // must not be used as a mid-print pad wipe.
-        // (2) G150.1 DOES run hot. No firmware temperature limit
-        // refusing it was found; community layer-change scripts
-        // wipe mid-print at full printing temperature (PETG
-        // 245 °C, PETG-CF 263 °C reported), and stock filament-
-        // change G-code contains G150.1 mid-print. The cold
-        // temperatures in stock start G-code (140 °C, 170 °C for
-        // PC) belong to steel-plate scraping / probing prep, not
-        // to a G150.1 limit. So the final wipe after reheating
-        // and priming runs HOT, at printing temperature — retract
-        // first, wipe last, return immediately — instead of a
-        // second cool-down/reheat cycle.
-        // (3) Approach form, from the stock X2D start G-code: the
-        // rubber-pad wipe is G150.2 (move to the pad) followed by
-        // G150.1; G150.3 is only the park/chute position and must
-        // not precede the wipe. Every wipe — cold and hot — is
-        // therefore G150.2 + G150.1, with no M400 in between, and
-        // the final hot wipe runs twice back to back, exactly as
-        // the stock start G-code does it.
-        // Feedrate: stock G150.1 is F8000 on X2D/P2S and F18000
-        // on the H2 family; use F18000 only when an H2 printer is
-        // detectable from the file, F8000 otherwise.
+        
         var wipeFeed = /H2D|H2S|H2C/i.test(state.printer || "")
           ? 18000 : 8000;
-        // Bare commands only: no inline comments on command lines
-        // (see sanitizeGeneratedLines above).
+        
         function wipeLines(){
           return ["G150.2", "G150.1 F" + wipeFeed];
         }
@@ -3334,23 +3076,7 @@
           ls.push("M104 S" + Math.round(temp));
           return ls;
         }
-        // Part cooling fan: full blast while cooling down and wiping
-        // cools the tip faster and solidifies the blob so it wipes off
-        // cleanly. Bambu addresses the part fan as P1 (M106 P1 S255 =
-        // 100%). The speed the file had before this cleaning is
-        // tracked from the original G-code (state.partFan, 0-255,
-        // null if no fan command was seen yet) and restored BEFORE
-        // the reheat wait (M109), not after it: restoring it after
-        // the wait dips the nozzle temperature below printing
-        // temperature again (a test print returned to the part
-        // without ever getting back to printing temperature), and
-        // any second wait for that dip holds the hot nozzle still
-        // until it oozes again. Restored before the M109, the dip
-        // is inside the wait, so the nozzle is verifiably at
-        // printing temperature — with the print's own fan speed
-        // already running — before priming, the hot wipe and the
-        // immediate return. No M109 after the last wipe. The fan
-        // is never left at the wipe speed or off for the print.
+        
         var fanEnabled = s.partFan !== false;
         var fanPercent = s.partFanSpeed != null && isFinite(s.partFanSpeed)
           ? Math.max(0, Math.min(100, s.partFanSpeed)) : 100;
@@ -3360,55 +3086,20 @@
           ? Math.max(0, Math.min(255, Math.round(state.partFan))) : null;
         var restoreFanS = prevFan != null ? prevFan : 0;
         var isX2d = /X2D/i.test(state.printer || "");
-        var retract = (nozzle === 1 && isX2d) ? 1.6 : 0.6; // AUX Bowden path needs more
-        // Ooze control (research synthesis, 2026-12-23): cold
-        // wipes at wipe temperature -> retract -> fan restored to
-        // the file's speed -> reheat to printing temperature and
-        // WAIT there (M109, fan dip included) -> prime at the
-        // station -> retract 2.0 mm BEFORE wiping (pressure out
-        // of the melt zone, so nothing runs after the wipe) ->
-        // M400 P300 to let it settle -> M104 only (no M109) ->
-        // HOT final wipe twice (G150.2 + G150.1 each) at printing
-        // temperature, wiping last so heat-up/prime ooze comes
-        // off right before returning -> pull away Y-16 -> travel
-        // back immediately, retracted -> de-retract 0.95 mm at
-        // the print position. No M109 after the last wipe.
-        // The 2.0 / 0.95 pair (net -1.05 mm) is the community-
-        // tuned restart that avoids both a blob and under-
-        // extrusion on resume. No second cool-down cycle.
-        // With the final hot wipe off, a small travel retract
-        // after priming is used instead.
-        // E balance, station prime, final wipe on:
-        // -(retract + preHeatRetract) + prime - 2.0 + 0.95
-        // = -1.15 mm. Prime tower (no station prime): the
-        // retracts stay un-restored except the 0.95 mm
-        // de-retract at the tower, and the tower section refills
-        // the rest — as before.
+        var retract = (nozzle === 1 && isX2d) ? 1.6 : 0.6; 
+        
         var preHeatRetract = (nozzle === 1 && isX2d) ? 0.8 : 0.4;
         var travelRetract = (nozzle === 1 && isX2d) ? 0.8 : 0.4;
-        // Hot final wipe pair: retract 2.0 mm right BEFORE the
-        // hot wipe, de-retract only 0.95 mm at the part/tower.
+        
         var hotRetract = 2.0;
         var hotDeretract = 0.95;
-        // Deficit-only prime: exactly the two retracts above minus
-        // 0.1 mm — no extra purge volume. With the trimmed
-        // retracts that is 0.9 mm on the main nozzle (2.3 mm AUX).
+        
         var prime = Math.max(0.1, retract + preHeatRetract - 0.1);
         var finalWipe = s.finalWipe !== false;
-        // Amount de-retracted at the print position / prime tower
-        // after travelling back retracted.
+        
         var returnDeretract = finalWipe ? hotDeretract : travelRetract;
         function fmtE(v){ return v.toFixed(2).replace(/0$/, ""); }
-        // Prime-tower timing: this block is inserted right before
-        // the prime tower section that follows it, so there is
-        // deliberately NO prime at the cleaning station;
-        // everything else runs analogously, including the hot
-        // final wipe before the tower. The first tower extrusion
-        // refills the melt zone — the under-priming lands on the
-        // sacrificial tower, and the model that follows gets a
-        // fully primed nozzle. Only set when insertion really
-        // happens at a tower section, so a normal cleaning can
-        // never under-prime the model.
+        
         var primeAtTower = !!(cleaning && cleaning.primeAtTower);
         var towerPosition = cleaning && cleaning.towerPosition === "end"
           ? "end" : "start";
@@ -3444,62 +3135,27 @@
           "M109 S" + Math.round(wipeTemp)
         );
         for (var i = 0; i < s.wipePasses; i++){
-          // Every cold pass is G150.2 + G150.1 like every other
-          // wipe (never bare G150 with a temperature parameter,
-          // and never G150.3 before the wipe - see above): a
-          // fresh approach to the rubber pad before each wipe
-          // pass at wipe temperature. The retract at the start
-          // of this block already took the pressure out before
-          // these wipes.
+          
           lines = lines.concat(wipeLines());
         }
-        // Retract again before reheating, still at the station: as the
-        // melt zone heats up the filament expands and would ooze out
-        // of the tip; the extra retract gives it room and breaks the
-        // strand, so far less reaches the tip.
+        
         lines.push(
           "G1 E-" + preHeatRetract.toFixed(1) + " F" + retractFeed,
           "M400"
         );
-        // Restore the file's fan speed BEFORE the reheat wait -
-        // always, whatever the wipe-fan setting. Restoring it
-        // after the M109 dips the nozzle below printing
-        // temperature again right before the wipe/return (the
-        // failed test print came back to the part without ever
-        // getting back to printing temperature), and waiting that
-        // dip out afterwards would hold the hot nozzle still
-        // until it oozes. With the fan already at the print's
-        // speed, the M109 below only completes once the nozzle
-        // really is at printing temperature under print
-        // conditions - that is the guarantee it returns hot.
+        
         lines.push("; Restore part fan");
         lines.push("M106 P1 S" + restoreFanS);
-        // Plain M104 (active nozzle) before the M109 wait, plus the
-        // physical-hotend M104 on dual printers - never rely on the
-        // M109 alone to set the target.
+        
         lines = lines.concat(setTempLines(returnTemp));
         lines.push("M109 S" + Math.round(returnTemp));
-        // Prime at the station (not with a prime tower - there the
-        // tower section that follows primes). Any ooze from the
-        // heat-up and the prime lands here, not on the part; the
-        // hot final wipe below removes it from the tip.
+        
         if (!primeAtTower){
           lines.push("; Prime");
           lines.push("G1 E" + prime.toFixed(1) + " F900");
         }
         if (finalWipe){
-          // HOT final wipe at full printing temperature, in the
-          // stock start-G-code order: the nozzle is already at
-          // printing temperature (M109 above, fan already
-          // restored before that wait), so retract BEFORE wiping
-          // so the melt zone is depressurised and nothing runs
-          // after the wipe, settle briefly and re-assert the
-          // temperature with M104 only - then wipe twice
-          // (G150.2 + G150.1 each) and return immediately. No
-          // M109 after the last wipe: waiting there holds the
-          // hot nozzle still until it oozes again, undoing the
-          // wipe. Only 0.95 mm is de-retracted at the
-          // part/tower (below).
+          
           lines.push(
             "G1 E-" + fmtE(hotRetract) + " F" + retractFeed,
             "M400 P300"
@@ -3510,24 +3166,14 @@
             lines = lines.concat(wipeLines());
           }
         } else {
-          // No final wipe: the fan was already restored before
-          // the reheat wait and the nozzle waited at printing
-          // temperature there; re-assert it with M104 only (no
-          // M109 wait that would hold the hot, primed nozzle
-          // still to ooze), retract slightly for the return
-          // travel, and go.
+          
           lines = lines.concat(setTempLines(returnTemp));
           lines.push(
             "G1 E-" + travelRetract.toFixed(1) + " F" + retractFeed,
             "M400 P300"
           );
         }
-        // Pull cleanly away from the pad/chute before the return
-        // travel, as the stock start G-code does (relative
-        // Y-16, Z-hop still up). Only when the insertion point
-        // is known, so the absolute return below always restores
-        // the exact position; otherwise the move is skipped
-        // rather than offsetting an unknown position.
+        
         if (state.hasPos){
           lines.push(
             "G91",
@@ -3536,14 +3182,7 @@
             "M400"
           );
         }
-        // Travel back retracted and immediately - no temperature
-        // wait, no pause: at printing temperature a fully primed
-        // tip oozes a fresh droplet while it stands still, which
-        // then gets deposited on the part. The nozzle is already
-        // retracted (2.0 mm before the hot wipe, or the small
-        // travel retract without it); only part of it is undone
-        // at the print position (0.95 mm with the hot wipe),
-        // immediately before printing resumes.
+        
         if (state.hasPos){
           lines.push(
             "G90",
@@ -3566,18 +3205,7 @@
         );
         return sanitizeGeneratedLines(lines);
       }
-      /* Layer markers in all common slicer spellings.
-         Bambu/Orca: ; CHANGE_LAYER · Prusa: ;LAYER_CHANGE ·
-         Cura: ;LAYER:0 · S3D: ; layer 1, Z = 0.2 · etc.
-         Deliberately NOT a marker: "; layer #N" — that is the
-         Bambu/Orca prime-tower annotation inside a CP EMPTY GRID
-         section, naming the NEXT layer while the current one is
-         still printing (211 of them in a 208-layer file, one or
-         two per tower layer). Counting it invented a phantom
-         layer in every tower layer (208 declared, 328 detected).
-         Callers additionally ignore numbered markers entirely
-         when the file has CHANGE_LAYER/LAYER_CHANGE markers:
-         one marker system wins, like M73 L already did. */
+      
       function detectLayerMarker(comment){
         var c = String(comment).replace(/^\s+/, "").replace(/\r$/, "");
         if (/^(change_layer|layer_change|change layer|layer change)\b/i.test(c))
@@ -3587,13 +3215,7 @@
         if (m) return { type: "numbered", num: parseInt(m[1], 10) };
         return null;
       }
-      /* Insert wipe blocks. `cleaningsOrLayers` is either a list of layer
-         numbers (legacy, main nozzle at the layer boundary) or cleaning
-         objects {beforeLayer, nozzle, insertMode}. A block is only inserted
-         while its nozzle is the active one: at the layer boundary if it is
-         already active there, otherwise right before its next activation
-         (first extrusion) in the target layer. The other nozzle's printing
-         is therefore never interrupted. */
+      
       function insertWipeBlocks(gcodeBytes, cleaningsOrLayers, s, infoOpt){
         var info = infoOpt || nozzleInfo;
         var cleaningsIn = (cleaningsOrLayers || []).map(function(c){
@@ -3601,10 +3223,7 @@
             ? { beforeLayer: c, nozzle: 0, insertMode: "layer-start" }
             : c;
         });
-        /* Only the selected nozzle(s) may ever be cleaned:
-           computeCleanings already schedules per selection, this
-           re-checks at insertion time so a stale or mismatched
-           cleaning list can never clean the unselected nozzle. */
+        
         if (info && s && s.nozzleMode){
           var allowedNozzles = info.dual
             ? (s.nozzleMode === "aux" ? [1]
@@ -3634,27 +3253,15 @@
                       detectedWipeTemps: info ? info.detectedWipeTemps : null,
                       printer: (info && info.printer) || meta.printer || "",
                       nozzle: 0, posX: 0, posY: 0, hasPos: false,
-                      partFan: null }; // 0-255 from M106 P1 / M106, null = none seen yet
+                      partFan: null }; 
         var layerCounter = 0, sawMarker = false;
-        var extrudedSinceMarker = true; // first marker always counts
+        var extrudedSinceMarker = true; 
         var lastM73L = null, lastE = 0, inConfig = false, pastEnd = false;
         var posZ = 0, layerZ = null, zLayerCount = 0;
-        // Prime-tower insertion state: current feature section, and
-        // whether each nozzle already extruded non-tower material in
-        // this layer (distinguishes a tower at the layer start — this
-        // nozzle's first extrusion — from one at its layer end).
+        
         var featureIsPrimeTower = false;
         var nonTowerExtruded = { 0:false, 1:false };
-        /* Dual-nozzle files emit one CHANGE_LAYER section per nozzle
-           for the same physical layer. The parser merges those
-           sections (Z_HEIGHT / M73 L / numbered marker not above
-           the previous layer's, or first extrusion at or below its
-           height without a higher identity), so the inserter must
-           count the same way or every beforeLayer number would land
-           in the wrong section. A section's
-           identity is only known from the lines AFTER its marker,
-           hence this pre-scan: sectionRepeat[lineIndex] marks
-           markers that continue the previous physical layer. */
+        
         var sectionRepeat = {};
         var hasCommentMarkers = false;
         var hasChangeMarkers = false;
@@ -3699,8 +3306,7 @@
                 }
               }
             }
-            // Track Z/E so a section's first extrusion height is known
-            // even when it carries no Z_HEIGHT identity.
+            
             var sgm = strimmed.match(/^G([0-3])\b/);
             if (sgm){
               var szw = strimmed.match(/\bZ(-?[\d.]+)/);
@@ -3730,13 +3336,7 @@
               if (s92z) scanPosZ = parseFloat(s92z[1]);
             }
           }
-          /* CHANGE_LAYER/LAYER_CHANGE is the authoritative marker
-             system when present (same rule as the parser): numbered
-             comments inside such a file are annotations, not layer
-             starts, so their sections are dropped here and ignored
-             in the main loop below. Any identity they collected
-             (Z_HEIGHT / M73 L / first extrusion) belongs to the
-             enclosing change section and is handed back to it. */
+          
           hasChangeMarkers = sections.some(function(sec){
             return sec.type === "change";
           });
@@ -3782,8 +3382,7 @@
             }
             if (repeat){
               sectionRepeat[sec.line] = true;
-              // The physical layer keeps every identity signal its
-              // sections carried, for comparison with the next one.
+              
               if (prevSec.zHeight == null) prevSec.zHeight = sec.zHeight;
               if (prevSec.m73 == null) prevSec.m73 = sec.m73;
               if (prevSec.num == null) prevSec.num = sec.num;
@@ -3802,9 +3401,7 @@
                 c.insertMode === "layer-start") return c;
             if (mode === "prime-tower" && c.insertMode === "prime-tower" &&
                 c.beforeLayer <= layerNum){
-              // "start": tower is this nozzle's first extrusion of the
-              // layer (previous layer ended, next action is the tower).
-              // "end": tower follows this nozzle's model extrusion.
+              
               if (c.towerPosition === "end" && !nonTowerExtruded[nozzle]) continue;
               if (c.towerPosition === "start" && nonTowerExtruded[nozzle]) continue;
               return c;
@@ -3815,19 +3412,14 @@
           return null;
         }
         function doInsert(c, actualLayer, atTower){
-          /* A block runs only while its nozzle is confirmed
-             active: not during a toolchange, not after a merely
-             announced switch (M620 staging / comment), and not
-             while the active nozzle is ambiguous. */
+          
           if (c.nozzle !== tr.nozzle || tr.inToolchange ||
               tr.switchUnconfirmed || tr.nozzleAmbiguous)
             throw i18nError("errInternalNotConfirmed",
               { nozzleIdx: c.nozzle });
           state.nozzle = tr.nozzle;
           state.temps = tr.temps; state.maxTemps = tr.maxTemps;
-          // The no-station-prime variant is used only when the block
-          // really lands right before a prime tower section; anywhere
-          // else it would under-prime the model.
+          
           var eff = atTower
             ? Object.assign({}, c, { primeAtTower: true })
             : Object.assign({}, c, { primeAtTower: false });
@@ -3859,17 +3451,12 @@
             trackerHandleComment(tr, comment);
             var featM = comment.match(/^(?:FEATURE|TYPE):\s*(.+)$/);
             if (featM){
-              // A feature section ends the toolchange for timing,
-              // but it does not confirm a nozzle switch: only
-              // T/M1020/M621 clear switchUnconfirmed/nozzleAmbiguous.
+              
               tr.inToolchange = false;
               featureIsPrimeTower = isPrimeTowerFeature(featM[1]);
             }
             var marker = detectLayerMarker(comment);
-            /* Numbered comment in a CHANGE_LAYER file: annotation
-               inside the current layer, not a layer start (parser
-               rule, see scanSections). Ignoring it also keeps the
-               prime-tower feature state for the extrusion after it. */
+            
             if (marker && marker.type === "numbered" && hasChangeMarkers)
               marker = null;
             var m73 = trimmed.match(/^M73\b[^;]*\bL(-?[\d.]+)/);
@@ -3877,15 +3464,7 @@
             if (marker){
               sawMarker = true;
               if (sectionRepeat[i]){
-                /* Second nozzle's section of the same physical
-                   layer: the layer number does not advance and
-                   nonTowerExtruded is kept (the first nozzle may
-                   already have printed model material in this
-                   layer). extrudedSinceMarker also stays set so the
-                   next real layer still counts even if this section
-                   extrudes nothing. A cleaning for this layer is
-                   placed by the activation / prime-tower logic at
-                   this nozzle's first extrusion below. */
+                
                 featureIsPrimeTower = false;
               } else if (extrudedSinceMarker || layerCounter === 0){
                 layerCounter++;
@@ -3893,10 +3472,7 @@
                 extrudedSinceMarker = false;
               }
             } else if (m73 && !hasCommentMarkers){
-              /* M73 L only counts layers when the file has no
-                 comment markers (same rule as the parser); with
-                 markers present it is section identity, already
-                 handled by the pre-scan. */
+              
               var lval = parseFloat(m73[1]);
               if (lval !== lastM73L){
                 lastM73L = lval;
@@ -3911,18 +3487,13 @@
             if (newLayer != null){
               nonTowerExtruded = { 0:false, 1:false };
               featureIsPrimeTower = false;
-              /* Layer-boundary insertion needs the same confirmed-
-                 active proof as activation insertion: if a switch
-                 to this nozzle was only announced (M620 staging
-                 before the marker) or is still running, the block
-                 waits for the nozzle's first confirmed extrusion
-                 instead of running on the still-active old nozzle. */
+              
               var atBoundary = pendingFor(newLayer, tr.nozzle, "layer-start");
               if (atBoundary && !tr.inToolchange &&
                   !tr.switchUnconfirmed && !tr.nozzleAmbiguous)
                 doInsert(atBoundary, newLayer, false);
             }
-            // Extruding XY move: activation point of the active nozzle.
+            
             var gm = trimmed.match(/^G([0-3])\b/);
             if (gm){
               var zm = trimmed.match(/\bZ(-?[\d.]+)/);
@@ -3946,12 +3517,7 @@
                 }
                 if (curLayerNum > 0 && !tr.inToolchange &&
                     !tr.switchUnconfirmed && !tr.nozzleAmbiguous){
-                  // Prime-tower timing: insert right before the first
-                  // extrusion of the tower section, while the cleaned
-                  // nozzle is active and already positioned at the
-                  // tower. The block returns to exactly this point
-                  // retracted, and the tower extrusion that follows
-                  // primes the nozzle there.
+                  
                   var atTower = featureIsPrimeTower
                     ? pendingFor(curLayerNum, tr.nozzle, "prime-tower") : null;
                   if (atTower) doInsert(atTower, curLayerNum, true);
@@ -3971,7 +3537,7 @@
             }
           }
           out.push(line);
-          // Track state from the original G-code (the block itself does not count)
+          
           var m;
           trackerHandleCode(tr, trimmed);
           state.nozzle = tr.nozzle;
@@ -3981,12 +3547,7 @@
             if (m && plausibleTemp(parseFloat(m[1])))
               state.nozzleTemp = parseFloat(m[1]);
           }
-          // Part cooling fan state, so a wipe block can restore exactly
-          // this speed afterwards. Bambu: P1 = part fan (P2/P3 are the
-          // auxiliary/chamber fans and stay untouched); a plain M106/M107
-          // without P also addresses the part fan. The wipe block's own
-          // fan commands are not tracked (only original lines reach here),
-          // so consecutive cleanings each restore the file's own speed.
+          
           if (!inConfig && (/^M106\b/.test(trimmed) || /^M107\b/.test(trimmed))){
             var fw = parseWordsGlobal(trimmed, 4);
             if (fw.P == null || Math.round(fw.P) === 1){
@@ -4036,9 +3597,6 @@
         };
       }
 
-      /* Rank G-code candidates in a .3mf: plate_*.gcode first,
-         dann jede .gcode/.gco in Unterordnern, plate_* ohne Endung,
-         alles mit "gcode" im Namen, endungslose Metadata-Dateien. */
       function gcodeCandidateScore(en){
         if (en.broken) return -1;
         var name = en.name.replace(/\\/g, "/");
@@ -4080,7 +3638,7 @@
         return { bytes: out, entryName: entry.name,
                  entries: parsed.entries, candidates: candidates };
       }
-      /* Alle Kandidaten der Reihe nach versuchen, bis einer Layer liefert */
+       
       async function parse3mfBytes(bytes, opts){
         opts = opts || {};
         var parsed = parseZipEntries(bytes);
@@ -4098,7 +3656,7 @@
             var gbytes = await inflateEntry(bytes, entry);
             if (!gbytes.length) throw i18nError("errEntryEmpty");
             var data = await parseGcodeBytes(gbytes, opts);
-            if (!data) return null; // abgebrochen (neue Datei)
+            if (!data) return null; 
             return { data: data, gcodeBytes: gbytes, entryName: entry.name,
                      entries: parsed.entries, candidates: candidates };
           }catch(err){
@@ -4112,11 +3670,9 @@
           t("dbgCandidatesChecked") + "\n" + failures.join("\n\n"));
       }
 
-      /* ---------- G-Code analysieren ---------- */
       async function parseGcodeBytes(bytes, opts){
         opts = opts || {};
-        // Marker nur am Zeilenanfang zaehlen – das Wort CHANGE_LAYER kann
-        // config blocks can mention markers without being real ones
+        
         var markerPatterns = ["\n; CHANGE_LAYER", "\n;CHANGE_LAYER",
           "\n; LAYER_CHANGE", "\n;LAYER_CHANGE", "\n;LAYER:", "\n; LAYER:",
           "\n; layer ", "\n; Layer ", "\n;LAYER ", "\n; change_layer",
@@ -4124,12 +3680,7 @@
         var hasCommentMarkers = markerPatterns.some(function(pat){
           return searchBytes(bytes, pat);
         });
-        /* CHANGE_LAYER/LAYER_CHANGE present: that system alone
-           defines layers. Numbered comments in such a file are
-           annotations inside a layer (e.g. prime-tower sections),
-           never layer starts — counting both double-counted every
-           tower layer (208 declared, 328 detected). Same rule as
-           M73 L below, and insertWipeBlocks applies it too. */
+        
         var changeMarkerPatterns = ["\n; CHANGE_LAYER", "\n;CHANGE_LAYER",
           "\n; LAYER_CHANGE", "\n;LAYER_CHANGE",
           "\n; change_layer", "\n; layer_change"];
@@ -4146,13 +3697,13 @@
 
         var layersArr = [];
         var ohStart = bucket(), ohEnd = bucket();
-        var phase = "start"; // start | print | end
+        var phase = "start"; 
         var curLayer = null;
         var feature = "other";
         var featureName = "";
         var primeTowerFeatureCount = 0;
         var pos = { x:0, y:0, z:0, e:0 };
-        var feed = 1500; // mm/min
+        var feed = 1500; 
         var absXYZ = true, absE = true;
         var modal = 1;
         var accelPrint = 6000, accelTravel = 10000;
@@ -4192,9 +3743,7 @@
             primeTowerAtEnd: { 0:false, 1:false },
             primeTowerExtrudeRaw: { 0:0, 1:0 },
             primeTowerTimeRaw: { 0:0, 1:0 },
-            /* Physical-layer identity of this section, used to merge
-               the per-nozzle sections dual-nozzle files emit for one
-               layer (see mergeTentativeLayer). */
+            
             zDeclared: null, m73L: null, markerNum: null,
             firstExtrudeZ: null,
             _firstExtrudeSeen: { 0:false, 1:false },
@@ -4245,27 +3794,6 @@
           pending = seg;
         }
 
-        /* Dual-nozzle files (e.g. Bambu X2D with main + AUX support)
-           can emit one CHANGE_LAYER section per nozzle for the SAME
-           physical layer, so counting markers double-counts layers.
-           (The 419 markers in the 208-layer file that exposed this
-           were 208 CHANGE_LAYER plus 211 prime-tower "; layer #N"
-           annotations — those are no longer markers at all, see
-           detectLayerMarker.) A section belongs
-           to the previous physical layer when its identity does not
-           advance past it: Z_HEIGHT not above the previous layer's
-           (support-interface sections sit at or below the model
-           layer they belong to, not exactly on it), M73 L or a
-           numbered marker not above the previous layer's, or —
-           when the section carries no higher identity — first
-           extrusion at or below the previous layer's height. A new
-           physical layer always sits higher and counts higher, so
-           a non-advancing section cannot be one. The tentative
-           layer started at the marker is then folded back into the
-           previous layer, summing times and OR-ing tower flags, so
-           layer numbers, tower counts and cleaning times all refer
-           to physical layers. insertWipeBlocks applies the same
-           identity rules so insertion points stay in sync. */
         function mergeTentativeLayer(){
           var cur = layersArr[layersArr.length-1];
           var prev = layersArr[layersArr.length-2];
@@ -4323,9 +3851,7 @@
               dbg.layerComments[dbg.layerComments.length-1] !== c.slice(0, 120))
             dbg.layerComments.push(c.slice(0, 120));
           if (c.indexOf("CONFIG_BLOCK_START") === 0){
-            // The config block can sit at the start (skip it) or at the
-            // end (print is over). Stopping on a leading config block
-            // used to yield 0 layers.
+            
             if (layersArr.length){ flushPending(); phase = "end"; curLayer = null; stop = true; }
             else inConfig = true;
             return;
@@ -4340,9 +3866,7 @@
           trackerHandleComment(tr, c);
           var marker = detectLayerMarker(c);
           if (marker && marker.type === "numbered" && hasChangeMarkers){
-            /* Annotation inside the current layer, not a layer
-               start (see hasChangeMarkers). The current layer —
-               including its prime-tower feature state — continues. */
+            
             dbg.ignoredNumbered++;
             return;
           }
@@ -4354,8 +3878,7 @@
               startLayer(null, null);
               if (marker.num != null && curLayer.markerNum == null)
                 curLayer.markerNum = marker.num;
-              /* Numbered marker not above the previous layer's: a
-                 second section of that physical layer, not a new one. */
+              
               var prevNum = prevPhysicalLayer();
               if (curLayer !== beforeMarker && marker.num != null &&
                   prevNum && prevNum.markerNum != null &&
@@ -4369,17 +3892,14 @@
             if (curLayer && phase === "print"){
               var zDecl = parseFloat(m[1]);
               var prevZDecl = prevPhysicalLayer();
-              /* Declared height not above the previous layer's: this
-                 section (the other nozzle, e.g. a support interface
-                 at or below the model layer) is part of that layer. */
+              
               var mergedZ = false;
               if (!forceZ && curLayer.zDeclared == null && prevZDecl &&
                   prevZDecl.zDeclared != null &&
                   zDecl <= prevZDecl.zDeclared + 0.001)
                 mergedZ = mergeTentativeLayer();
               if (curLayer.zDeclared == null) curLayer.zDeclared = zDecl;
-              /* A folded section must not move the physical layer's
-                 top to its own (lower or interface) height. */
+              
               if (!mergedZ) curLayer.zTop = zDecl;
             }
             return;
@@ -4428,7 +3948,7 @@
           while (i < len){
             var ch = code.charCodeAt(i);
             if (ch === 32 || ch === 9){ i++; continue; }
-            if (ch >= 65 && ch <= 90){ // A-Z
+            if (ch >= 65 && ch <= 90){ 
               var letter = code[i];
               var j = i+1;
               if (code[j] === "+" || code[j] === "-") j++;
@@ -4462,13 +3982,13 @@
           var dx = nx-pos.x, dy = ny-pos.y, dz = nz-pos.z;
           var dist = Math.hypot(dx, dy, dz);
           var dirx = 0, diry = 0, dirz = 0, len = dist;
-          if (cmd === 2 || cmd === 3){ // Bogen G2/G3
+          if (cmd === 2 || cmd === 3){ 
             var cx = pos.x + (words.I || 0), cy = pos.y + (words.J || 0);
             var r = Math.hypot(pos.x-cx, pos.y-cy);
             if (r > 1e-6){
               var a1 = Math.atan2(pos.y-cy, pos.x-cx);
               var a2 = Math.atan2(ny-cy, nx-cx);
-              var delta = cmd === 3 ? a2-a1 : a1-a2; // G3 CCW, G2 CW
+              var delta = cmd === 3 ? a2-a1 : a1-a2; 
               delta = ((delta % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
               if (delta < 1e-9) delta = 2*Math.PI;
               len = Math.hypot(r*delta, dz);
@@ -4481,9 +4001,7 @@
             dbg.extrudingMoves++;
             if (nz > dbg.maxZ) dbg.maxZ = nz;
           }
-          // Z heuristic: always in Z mode (fallback retry), otherwise
-          // only when no markers were seen at all. The retry runs
-          // whenever marker detection yields no/too few layers.
+          
           if ((forceZ || (!hasCommentMarkers && !hasM73 &&
                            dbg.change + dbg.numbered + dbg.m73 === 0)) &&
               extruding && phase !== "end"){
@@ -4496,13 +4014,7 @@
             usedNozzles[tr.nozzle] = true;
             trackerExtrude(tr);
             if (curLayer && phase === "print"){
-              /* Section whose first extrusion sits at or below the
-                 previous layer's height and which carries no higher
-                 identity (declared height, marker number or M73 L
-                 above the previous layer's): the other nozzle's
-                 section of that layer. A section that declares a
-                 higher layer stays a new layer even if it first
-                 extrudes support material at the old height. */
+              
               var prevFirstZ = prevPhysicalLayer();
               if (!forceZ && hasCommentMarkers && prevFirstZ &&
                   curLayer.firstExtrudeZ == null &&
@@ -4523,11 +4035,7 @@
                 curLayer.firstExtrudeZ = nz;
               if (curLayer.toolOrder.indexOf(tr.nozzle) < 0)
                 curLayer.toolOrder.push(tr.nozzle);
-              // Prime tower position for this nozzle in this layer:
-              // atStart = its first extrusion here is the tower (the
-              // previous layer ended, next action is the tower);
-              // atEnd (finalised after parsing) = its last extrusion
-              // here is the tower (model done, next action is the tower).
+              
               var isPrime = feature === "prime";
               if (!curLayer._firstExtrudeSeen[tr.nozzle]){
                 curLayer._firstExtrudeSeen[tr.nozzle] = true;
@@ -4577,15 +4085,14 @@
           function selectionPause(sel){
             if (!sel || phase !== "print") return;
             if (sel.nozzleChanged){
-              // Dual-nozzle switch: each nozzle keeps its filament, the
-              // switch itself is quick; its moves are already in the G-code.
+              
               flushPending();
               nozzleSwitches++;
               addTime(curBucket(), "pause", 2);
             } else if (sel.filamentChanged){
               flushPending();
               toolChanges++;
-              addTime(curBucket(), "pause", 45); // AMS filament change, estimate
+              addTime(curBucket(), "pause", 45); 
             }
           }
           if (ch0 === "T"){
@@ -4602,12 +4109,12 @@
             if (cmdNum <= 3){
               if (cmdNum === 0 || cmdNum === 1) modal = cmdNum;
               handleMove(cmdNum, parseWords(code, numEnd));
-            } else if (cmdNum === 4){ // Dwell
+            } else if (cmdNum === 4){ 
               var w4 = parseWords(code, numEnd);
               flushPending();
               addTime(curBucket(), "pause", (w4.P || 0)/1000 + (w4.S || 0));
             } else if (cmdNum === 383){ trackerHandleCode(tr, code); }
-            else if (cmdNum === 28){ // Homing
+            else if (cmdNum === 28){ 
               flushPending();
               if (phase === "start") addTime(ohStart, "other", 4);
               pos.x = 0; pos.y = 0; pos.z = 0;
@@ -4620,7 +4127,7 @@
               if (w92.Z != null) pos.z = w92.Z;
               if (w92.E != null) pos.e = w92.E;
             }
-          } else { // M-Codes
+          } else { 
             if (cmdNum === 82){ absE = true; }
             else if (cmdNum === 83){ absE = false; }
             else if (cmdNum === 73){
@@ -4628,11 +4135,7 @@
               if (slicerTime == null && w73.R != null && w73.R > 0 &&
                   (w73.P == null || w73.P <= 1))
                 slicerTime = w73.R * 60;
-              // M73 L<n> = layer number. Only use as a marker when
-              // there are no comment markers (else double-counted).
-              // With comment markers it still identifies sections:
-              // a section whose L does not advance past the previous
-              // layer's is the other nozzle's part of that layer.
+              
               if (w73.L != null){
                 var prevM73 = prevPhysicalLayer();
                 if (!forceZ && hasCommentMarkers && phase === "print" &&
@@ -4702,8 +4205,7 @@
             if (stop) break;
           }
           if (!opts.quiet){
-            /* Reading + unpacking already filled the first stretch,
-               so analyzing runs 15–100 % instead of restarting at 0. */
+            
             var pct = 15 + Math.round(
               Math.min(1, (off+CHUNK)/bytes.length)*85);
             showLoadProgress(t("analyzingProgress", {
@@ -4713,11 +4215,9 @@
         }
         if (!stop && carry) handleLine(carry);
         flushPending();
-        /* Stay at 100 % until loadFile() has rendered the result;
-           it hides the bar when loading is really done. */
+        
         if (!opts.quiet) $("loadProgress").value = 100;
 
-        // Leere Layer am Ende entfernen, Höhen glätten
         while (layersArr.length &&
                layersArr[layersArr.length-1].timeRaw === 0 &&
                !(layersArr[layersArr.length-1].path > 0))
@@ -4764,8 +4264,6 @@
           return lines.join("\n");
         }
 
-        // Always fall back: if marker detection is empty or yields
-        // implausibly few layers, retry purely on extrusion Z height
         var suspicious = !layersArr.length ||
           (declaredLayers != null && declaredLayers >= 5 &&
            layersArr.length < declaredLayers * 0.5) ||
@@ -4780,7 +4278,7 @@
                           zCount: zData.layers.length } });
               return zData;
             }
-          }catch(zErr){ /* the original error below is more informative */ }
+          }catch(zErr){   }
         }
         if (!layersArr.length)
           throw i18nError("errNoLayers", null, debugText());
@@ -4796,13 +4294,7 @@
           delete L._firstExtrudeSeen;
           delete L._lastExtrudePrime;
         });
-        /* Prime tower auto-detection. Actual tower sections in the
-           G-code (feature comments with extrusion) are what counts —
-           they are what a cleaning can be timed to. The slicer config
-           switch (enable_prime_tower / wipe_tower) is reported too,
-           but on its own (enabled, yet no tower sections sliced, e.g.
-           single-material) it cannot take a prime, so timing then
-           stays on the usual layer boundary. */
+        
         var towerLayers = [], towerStartLayers = [], towerEndLayers = [];
         var towerNozzles = { 0:false, 1:false };
         layersArr.forEach(function(L){
@@ -4861,25 +4353,6 @@
         };
       }
 
-      /* ---------- Cleaning layers (per nozzle) ----------
-         Each selected nozzle has its own clock that counts only that
-         nozzle's own printing time within layers (its extrusion, travel
-         and retracts while it is active). Time the other nozzle spends
-         printing support does not move this clock. A cleaning becomes due
-         after a layer and is placed at that nozzle's next activation:
-         the next layer in which it extrudes again.
-
-         Prime tower (automatic, no setting needed): when the file has an
-         active prime/wipe tower and tower timing is not switched off in
-         Advanced settings, a due cleaning does NOT trigger mid-layer or
-         at an arbitrary layer boundary. It waits until a layer ends and
-         the next action for this nozzle would be the prime tower anyway
-         — the tower section at the start of a layer (previous layer
-         ended) or at the end of a layer (model done) — cleans first,
-         and then primes on the tower instead of at the cleaning station.
-         Only if no tower section remains in the print does it fall back
-         to the usual activation cleaning (station prime), so the nozzle
-         is never left uncleaned for the rest of a long print. */
       function towerFlag(v, nozzle){
         if (v == null) return false;
         if (typeof v === "object") return !!v[nozzle];
@@ -4894,7 +4367,7 @@
           L.primeTowerPosition === "start";
         var atEnd = towerFlag(L.primeTowerAtEnd, nozzle) ||
           L.primeTowerPosition === "end";
-        if (!atStart && !atEnd) atStart = true; // tower present, position unknown
+        if (!atStart && !atEnd) atStart = true; 
         return { atStart: atStart, atEnd: atEnd };
       }
       function primeTowerEffective(s, lys){
@@ -4923,8 +4396,7 @@
             return L.primeTowerExtrudeRaw[nozzle];
           return 0;
         }
-        // Is there model printing for this nozzle after the tower point?
-        // A cleaning before a tower nobody prints after would be pointless.
+        
         function modelAfter(idx, position, nozzle){
           if (position === "start"){
             var L = lys[idx];
@@ -4935,9 +4407,7 @@
             if (nozzleExtrude(lys[j], nozzle) > 0) return true;
           return false;
         }
-        // Next tower opportunity at/after the due layer li: the tower at
-        // the end of li itself (model of li done, next action is the
-        // tower), else the first tower at a layer start/end after li.
+        
         function findTowerOpportunity(li, nozzle){
           var t = layerTower(lys[li], nozzle);
           if (t && t.atEnd && (li+1) >= s.minLayer &&
@@ -4958,7 +4428,7 @@
           var since = 0, skipThrough = -1;
           sinceLast[nozzle] = 0; skipped[nozzle] = 0;
           for (var li = 0; li < lys.length; li++){
-            if (li <= skipThrough) continue; // time before a scheduled cleaning
+            if (li <= skipThrough) continue; 
             var L = lys[li];
             var nozzleTime = L.toolTime && L.toolTime[nozzle] != null
               ? L.toolTime[nozzle] : (nozzle === 0 ? L.time : 0);
@@ -4988,23 +4458,19 @@
                   nearEnd: (total - lys[li].cum) < Math.min(120, intervalSec*0.15)
                 });
                 if (opp.position === "start"){
-                  // Cleaning sits before this layer's tower; the layer's
-                  // own time counts toward the next interval, everything
-                  // before it does not.
+                  
                   skipThrough = opp.idx - 1;
                   since = 0;
                 } else {
-                  // Cleaning sits before the tower at this layer's end;
-                  // only the tower time after it counts onward.
+                  
                   skipThrough = opp.idx;
                   since = towerExtrude(tLayer, nozzle);
                 }
                 continue;
               }
-              // No tower section left: fall through to the usual
-              // activation cleaning below (marked as tower fallback).
+              
             }
-            // Find this nozzle's next activation layer after li.
+            
             var act = -1;
             for (var j2 = li+1; j2 < lys.length; j2++){
               var extr = nozzleExtrude(lys[j2], nozzle);
@@ -5012,8 +4478,7 @@
               if (extr > 0 && (j2+1) < s.minLayer) continue;
             }
             if (act < 0){
-              // No next activation: the nozzle never prints again, so a
-              // cleaning would be pointless. Count it as skipped once.
+              
               if (li < lys.length-1) skipped[nozzle]++;
               break;
             }
@@ -5039,9 +4504,7 @@
               nearEnd: (total - lys[li].cum) < Math.min(120, intervalSec*0.15)
             });
             since = 0;
-            // Layers between li+1 and act-1 have no time for this nozzle by
-            // construction; the activation layer's own time is counted when
-            // the loop reaches it (after its cleaning).
+            
           }
           sinceLast[nozzle] = since;
         });
@@ -5057,11 +4520,10 @@
                  skipped:skipped, selected:selected, primeTower:useTower };
       }
 
-      /* ---------- Render results ---------- */
       var lastFilamentM = 0;
       function render(s, opts){
         if (!layers.length) return;
-        clearTimeout(debounceTimer); // a sync render supersedes a pending one
+        clearTimeout(debounceTimer); 
         var rawLayer = 0, maxLayer = 0;
         layers.forEach(function(L){ rawLayer += L.timeRaw; });
         var rawOverhead = (overheadStart ? overheadStart.timeRaw : 0) +
@@ -5211,12 +4673,7 @@
         function cv(name){ return cs.getPropertyValue(name).trim(); }
         var colAccent=cv("--accent"), colAmber=cv("--amber"), colAux=cv("--aux"),
             colGrid=cv("--line-soft"), colFaint=cv("--faint");
-        /* Build real SVG nodes instead of an innerHTML string:
-           hosts that intercept innerHTML and re-parse the fragment
-           in an HTML context turn self-closing SVG tags (<line/>,
-           <polyline/>, ...) into nested unknown elements, and the
-           whole chart silently disappears. createElementNS nodes
-           render everywhere. */
+        
         var nodes=[];
         function svgEl(name, attrs, text){
           var el=document.createElementNS("http://www.w3.org/2000/svg", name);
@@ -5351,11 +4808,6 @@
         wrap.innerHTML=html;
       }
 
-      /* ---------- Flow ---------- */
-      /* Store the printing temperatures detected in the file. There
-         is no manual field: after cleaning, the nozzle always returns
-         to this detected temperature. If none could be detected for a
-         cleaned nozzle, the download is blocked (returnTempProblem). */
       function applyDetectedReturnTemps(info){
         returnTempAuto = { 0:null, 1:null };
         [0,1].forEach(function(n){
@@ -5393,9 +4845,7 @@
           el.style.color = "";
         }
       }
-      /* Re-derive an auto wipe temperature from the current printing
-         temperature: unknown types follow print − 45 °C, known types
-         stay capped below it. A manual override is never touched. */
+      
       function refreshAutoWipeTemp(n){
         var d = wipeTempAuto[n];
         if (!d || wipeTempManual[n]) return;
@@ -5407,8 +4857,7 @@
         if (next.value != null) wipeTempField(n).value = next.value;
         showWipeSource(n);
       }
-      /* Pre-fill the wipe temperatures from the filament type detected
-         on each nozzle. Editing the field overrides it (manual). */
+      
       function applyDetectedWipeTemps(info){
         wipeTempManual = { 0:false, 1:false };
         wipeTempAuto = { 0:null, 1:null };
@@ -5419,7 +4868,7 @@
             info.usedNozzles.indexOf(n) >= 0;
           if (d && used){
             wipeTempAuto[n] = d;
-            refreshAutoWipeTemp(n); // cap against the detected printing temperature
+            refreshAutoWipeTemp(n); 
             if (wipeTempAuto[n].value == null)
               wipeTempField(n).value = "";
           } else {
@@ -5433,8 +4882,7 @@
         returnTempAuto = { 0:null, 1:null };
         updateReturnTempWarning();
       }
-      /* Problem text if a cleaned nozzle has no plausible return (or
-         wipe) temperature; null when the download may proceed. */
+      
       function returnTempProblem(s){
         if (source !== "gcode" || !cleanings.length) return null;
         var needed = {};
@@ -5476,9 +4924,7 @@
               : t("wipeKindAuto"));
         return t("wipeAt", { temp: Math.round(v), kind: kind });
       }
-      /* Detected prime-tower status, shown under the nozzle info.
-         Detection is automatic — the Advanced toggle only switches the
-         tower timing off, it is never needed to switch it on. */
+      
       function updatePrimeTowerUI(){
         var el = $("primeTowerInfo");
         if (!el) return;
@@ -5519,8 +4965,7 @@
         updatePrimeTowerUI();
         var box = $("nozzleInfo");
         var dual = !!(nozzleInfo && nozzleInfo.dual);
-        /* Chart legend: only the nozzles that actually extrude in the
-           loaded file (usedNozzles), never a nozzle the file doesn't use. */
+        
         var activeNozzles = nozzleInfo && nozzleInfo.usedNozzles &&
               nozzleInfo.usedNozzles.length
             ? nozzleInfo.usedNozzles
@@ -5529,9 +4974,7 @@
         $("legendMain").hidden = activeNozzles.indexOf(0) < 0;
         $("legendAux").hidden = activeNozzles.indexOf(1) < 0;
         $("nozzleChoice").hidden = !dual;
-        /* v1.0.1: only the main nozzle is released for cleaning.
-           AUX / BOTH stay visible but disabled ("Coming soon") until
-           AUX cleaning has been proven on a real print. */
+        
         nozzleMode = "main";
         document.querySelectorAll("#nozzleMode .chip").forEach(function(c){
           c.disabled = c.getAttribute("data-nozzle-mode") !== "main";
@@ -5622,7 +5065,7 @@
         renderFileInfo();
         var dropEl = $("drop");
         dropEl.classList.remove("loaded");
-        void dropEl.offsetWidth; // restart the check animation on every load
+        void dropEl.offsetWidth; 
         dropEl.classList.add("loaded");
       }
 
@@ -5631,7 +5074,7 @@
         var token = ++runToken;
         showError("");
         setDownloadSuccess(null);
-        /* Bar at the top of the Step 1 box, from file selection on */
+         
         showLoadProgress(t("readingFile"), 5);
         try{
           var buf = await file.arrayBuffer();
@@ -5639,7 +5082,7 @@
           var name = file.name || "File";
           var lower = name.toLowerCase();
           var isZip = bytes.length > 4 && bytes[0] === 0x50 && bytes[1] === 0x4B;
-          /* .gcode.3mf only — plain .gcode (and plain .3mf) are not supported. */
+           
           if (!/\.gcode\.3mf$/.test(lower))
             throw i18nError("errOnlyGcode3mf");
           if (!isZip)
@@ -5649,9 +5092,7 @@
           var parsed3mf = await parse3mfBytes(bytes, { token: token });
           if (!parsed3mf || token !== runToken) return;
           var data = parsed3mf.data;
-          /* Compatibility gate: only the G150 generation can wipe at
-             the station. X2D tested; P2S/H untested; X1/P1/A1 and
-             unknown models blocked. AUX-only blocked (main only). */
+          
           var printerName = (data.nozzleInfo && data.nozzleInfo.printer) || "";
           var modelUp = printerName.toUpperCase();
           var compat = /X2D/.test(modelUp) ? "tested"
@@ -5659,8 +5100,7 @@
             : "blocked";
           if (compat === "blocked" || (data.nozzleInfo &&
               !data.nozzleInfo.dual && data.nozzleInfo.singleNozzle === 1)){
-            /* Discard any previously loaded file so no download of
-               the old file remains possible after a blocked load. */
+            
             lastFile = null; layers = []; nozzleInfo = null;
             primeTowerInfo = null; summary = null; cleanings = [];
             source = null;
@@ -5703,12 +5143,14 @@
               size: fmtBytes(file.size || 0) }) + "\n" + dbgText;
           showError(errMessage(err, "fileUnreadable"), dbgText);
         }finally{
-          /* A newer file may already own the bar — only hide our own */
+           
           if (token === runToken) hideLoadProgress();
         }
       }
 
       var drop=$("drop"), fileInput=$("file");
+      var tryNowBtn = $("tryNowBtn");
+      if (tryNowBtn) tryNowBtn.addEventListener("click", function(){ drop.scrollIntoView({ behavior:"smooth", block:"start" }); });
       drop.addEventListener("click", function(){ fileInput.click(); });
       drop.addEventListener("keydown", function(e){
         if (e.key==="Enter"||e.key===" "){ e.preventDefault(); fileInput.click(); }
@@ -5730,7 +5172,6 @@
         fileInput.value="";
       });
 
-      /* Inputs */
       document.querySelectorAll("[data-setting]").forEach(function(el){
         var handler = function(){
           if (layers.length) scheduleRender();
@@ -5775,11 +5216,7 @@
           c.classList.toggle("active", c.getAttribute("data-min")===$("interval").value);
         });
       });
-      /* ---------- Export ---------- */
-      /* Compact one-line summary instead of enumerating every cleaning:
-         "19 cleanings · Main: layers 7–241, every ~13 layers" (per nozzle
-         on dual-nozzle files). The full list lives in the expandable
-         details under it, so big projects stay readable. */
+       
       function cleaningsByNozzle(){
         return [0,1].map(function(n){
           return cleanings.filter(function(c){ return c.nozzle === n; })
@@ -5854,9 +5291,7 @@
         showError("");
         setDownloadSuccess(null);
         try{
-          // Recompute synchronously first: settings changes render
-          // debounced, so a fast click could otherwise insert the
-          // previous interval's cleanings with the new settings.
+          
           if (layers.length) render(settings());
           if (!cleanings.length)
             throw i18nError("errNoCleaningInterval");
@@ -5902,10 +5337,6 @@
         }
       });
 
-      /* ---------- Theme easter egg ----------
-         Bambu green by default; clicking the BlobGuard wordmark
-         excessively (7 rapid clicks) switches to OrcaSlicer colours,
-         and doing it again switches back. */
       var THEME_KEY = "blobguard-theme";
       function faviconHref(bg, fg){
         return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E" +
@@ -5939,11 +5370,6 @@
       if (document.documentElement.getAttribute("data-theme") === "orca")
         applyTheme("orca", false);
 
-      /* ---------- Language switching ----------
-         Static texts: English originals are captured from the HTML at
-         init, German comes from I18N.de. Dynamic texts re-render from
-         current state, so switching mid-session (file loaded, results
-         shown, error visible) keeps everything in the new language. */
       function captureStaticI18n(){
         document.querySelectorAll("[data-i18n]").forEach(function(el){
           el._i18nEn = el.innerHTML;
@@ -6015,13 +5441,10 @@
         });
       });
       captureStaticI18n();
-      /* Initial language was decided in <head> (stored choice, else
-         browser language, else English); applying it here does not
-         persist a mere browser-language suggestion. */
+      
       setLanguage(document.documentElement.getAttribute("data-lang"),
                   { persist: false });
 
-      /* Test hooks (for automated checks, no UI effect) */
       window.__blobGuardTest = {
         parseGcodeBytes: parseGcodeBytes,
         extract3mf: extract3mf,
