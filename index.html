@@ -358,8 +358,14 @@
       .intro h1{ max-width:none; font-size:30px; }
       .intro .lede{ margin-top:8px; font-size:16px; max-width:none; }
       .trustline{ margin:14px 0 0; color:var(--accent); font-size:13.5px; font-weight:650; }
-      .compatnote{ margin:8px 0 0; color:var(--muted); font-size:14px; }
-      .compatnote .proof{ color:var(--text); font-weight:600; }
+      .compatbox{ margin:14px 0 0; padding:12px 14px; border-radius:10px;
+        border:1px solid rgba(250,204,21,.45); background:rgba(250,204,21,.08);
+        color:var(--text); font-size:14px; line-height:1.5; }
+      .compatbox ul{ margin:6px 0 0; padding:0; list-style:none; }
+      .compatbox li{ margin:3px 0; }
+      .compatbox .compat-ok{ color:var(--accent); font-weight:700; }
+      .compatbox .compat-maybe{ color:#facc15; font-weight:700; }
+      .compatbox .compat-no{ color:#ff7a6b; }
       .error.inline{ margin:12px 0 0; }
       .download-success{
         margin:12px 0 0; padding:11px 13px; border-radius:10px;
@@ -375,7 +381,6 @@
       .footmeta a{ color:var(--muted); text-underline-offset:3px; }
       .footmeta a:hover{ color:var(--accent); }
       .footmeta a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-      .compatnote strong{ color:var(--accent); font-weight:700; }
       .card{ padding:20px; }
       .card h2{ font-size:16px; margin-bottom:14px; }
       .drop{ padding:34px 16px; }
@@ -651,7 +656,7 @@
           <h1 data-i18n="introTitle">Stop nozzle blobs before they ruin the print.</h1>
           <p class="lede" data-i18n="introLede">Works with <strong>any filament</strong> — drop in your sliced <strong>.gcode.3mf</strong> file, pick a cleaning interval, and download it back ready to print. Most useful with fiber-filled blends (carbon, glass) and on long prints, where material slowly builds up on the nozzle tip.</p>
           <p class="trustline" data-i18n="trustline">Free &middot; No account &middot; Runs locally — nothing is uploaded.</p>
-          <p class="compatnote" data-i18n="compatnote"><strong>Bambu Lab printers only.</strong> Tested on X2D; other Bambu printers use the same wipe station. <span class="proof">Tested on a 23 h print with 39 cleanings.</span></p>
+          <div class="compatbox" data-i18n="compatnote"><strong>Compatibility</strong><ul><li><span class="compat-ok">✓</span> <strong>X2D</strong> — tested</li><li><span class="compat-maybe">◐</span> <strong>P2S and H series</strong> — should work, but untested. They use the same nozzle-wiping system as the X2D — please supervise the first cleaning.</li><li class="compat-no"><span>✕</span> <strong>X1, P1 and A1 series</strong> — not supported. Compatibility for them may be worked on in the future.</li></ul></div>
         </div>
         <figure class="demo">
           <div class="demo-frame">
@@ -929,7 +934,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             <span data-i18n="githubText">BlobGuard on GitHub</span>
           </a>
-          <span class="version">v1.3.3</span>
+          <span class="version">v1.3.4</span>
         </div>
         <p class="footmeta" data-i18n="footMeta">Not affiliated with Bambu Lab. &middot; <a href="https://github.com/FrittenFritz/blobguard/issues" target="_blank" rel="noopener noreferrer">Report an issue</a><br />
         Privacy: your file never leaves your browser — only anonymous, cookie-free page-view and button counts are recorded.</p>
@@ -1192,6 +1197,10 @@
           orcaOn: "OrcaSlicer colors on",
           bambuBack: "Back to Bambu green",
           errOnlyGcode3mf: "Only .gcode.3mf files are supported — plain .gcode files are not. In Bambu Studio or OrcaSlicer, slice the model first, then open the dropdown next to “Print plate” (top right) and choose “Export plate sliced file” (.gcode.3mf).",
+          errUnsupportedPrinter: "This file is for {printer} — BlobGuard does not support this printer yet. Tested on the X2D; the P2S and H series should work but are untested. The X1, P1 and A1 series are not supported.",
+          errUnknownPrinter: "No printer model was found in this file, so BlobGuard cannot check compatibility. Tested on the X2D; the P2S and H series should work but are untested. The X1, P1 and A1 series are not supported.",
+          errAuxOnly: "This file only prints with the AUX nozzle. BlobGuard currently cleans the main nozzle only (AUX is coming soon), so this file cannot be processed.",
+          warnUntestedPrinter: "{printer} is untested with BlobGuard. It uses the same nozzle-wiping system as the X2D and should work — please supervise the first cleaning.",
           errNotReadablePlate: "This .gcode.3mf file is not a readable sliced plate. Please re-export it from Bambu Studio or OrcaSlicer (dropdown next to “Print plate”, top right → “Export plate sliced file”) and try again.",
           errNotZip: "The .3mf file is not a readable ZIP archive.",
           errZipEntryDamaged: "ZIP entry {entry} is damaged — the modified file cannot be built safely.",
@@ -1254,7 +1263,7 @@
           introTitle: "Stoppe Düsen-Blobs, bevor sie den Druck ruinieren.",
           introLede: "Funktioniert mit <strong>jedem Filament</strong> — ziehe deine geslicte <strong>.gcode.3mf</strong>-Datei hinein, wähle ein Reinigungsintervall und lade sie druckfertig wieder herunter. Besonders nützlich bei fasergefüllten Filamenten (Carbon, Glas) und langen Drucken, bei denen sich langsam Material an der Düsenspitze aufbaut.",
           trustline: "Kostenlos &middot; Kein Konto &middot; Läuft lokal — nichts wird hochgeladen.",
-          compatnote: "<strong>Nur für Bambu-Lab-Drucker.</strong> Getestet auf dem X2D; andere Bambu-Drucker nutzen dieselbe Reinigungsstation. <span class=\"proof\">Getestet in einem 23-h-Druck mit 39 Reinigungen.</span>",
+          compatnote: "<strong>Kompatibilität</strong><ul><li><span class=\"compat-ok\">✓</span> <strong>X2D</strong> — getestet</li><li><span class=\"compat-maybe\">◐</span> <strong>P2S und H-Serie</strong> — sollten funktionieren, aber ungetestet. Sie nutzen dasselbe Düsenreinigungssystem wie der X2D — bitte die erste Reinigung beaufsichtigen.</li><li class=\"compat-no\"><span>✕</span> <strong>X1-, P1- und A1-Serie</strong> — nicht unterstützt. Eventuell wird in Zukunft noch an ihrer Kompatibilität gearbeitet.</li></ul>",
           demoVideoAria: "Demovideo: eine komplette BlobGuard-Düsenreinigung während eines Drucks",
           demoPlayAria: "Demovideo abspielen, 1 Minute",
           demoPlayText: "Reinigung in Aktion ansehen",
@@ -1470,6 +1479,10 @@
           orcaOn: "OrcaSlicer-Farben an",
           bambuBack: "Zurück zu Bambu-Grün",
           errOnlyGcode3mf: "Nur .gcode.3mf-Dateien werden unterstützt — reine .gcode-Dateien nicht. Slice das Modell zuerst in Bambu Studio oder OrcaSlicer, öffne dann das Dropdown neben „Print plate“ (oben rechts) und wähle „Export plate sliced file“ (.gcode.3mf).",
+          errUnsupportedPrinter: "Diese Datei ist für {printer} — BlobGuard unterstützt diesen Drucker noch nicht. Getestet auf dem X2D; P2S und H-Serie sollten funktionieren, sind aber ungetestet. Die X1-, P1- und A1-Serie werden nicht unterstützt.",
+          errUnknownPrinter: "In dieser Datei wurde kein Druckermodell gefunden, BlobGuard kann die Kompatibilität daher nicht prüfen. Getestet auf dem X2D; P2S und H-Serie sollten funktionieren, sind aber ungetestet. Die X1-, P1- und A1-Serie werden nicht unterstützt.",
+          errAuxOnly: "Diese Datei druckt nur mit der AUX-Düse. BlobGuard reinigt aktuell nur die Hauptdüse (AUX kommt bald), diese Datei kann daher nicht verarbeitet werden.",
+          warnUntestedPrinter: "{printer} ist mit BlobGuard ungetestet. Er nutzt dasselbe Düsenreinigungssystem wie der X2D und sollte funktionieren — bitte die erste Reinigung beaufsichtigen.",
           errNotReadablePlate: "Diese .gcode.3mf-Datei ist keine lesbare geslicte Platte. Bitte exportiere sie erneut aus Bambu Studio oder OrcaSlicer (Dropdown neben „Print plate“, oben rechts → „Export plate sliced file“) und versuche es noch einmal.",
           errNotZip: "Die .3mf-Datei ist kein lesbares ZIP-Archiv.",
           errZipEntryDamaged: "ZIP-Eintrag {entry} ist beschädigt — die modifizierte Datei kann nicht sicher gebaut werden.",
@@ -3147,8 +3160,9 @@
           if (s.nozzleMode === "both") return [0, 1];
           return [0];
         }
-        if (source === "gcode" && nozzleInfo && nozzleInfo.singleNozzle != null)
-          return [nozzleInfo.singleNozzle];
+        /* AUX-only files are blocked at load; never select AUX here. */
+        if (source === "gcode" && nozzleInfo && nozzleInfo.singleNozzle === 0)
+          return [0];
         return [0];
       }
 
@@ -5635,6 +5649,34 @@
           var parsed3mf = await parse3mfBytes(bytes, { token: token });
           if (!parsed3mf || token !== runToken) return;
           var data = parsed3mf.data;
+          /* Compatibility gate: only the G150 generation can wipe at
+             the station. X2D tested; P2S/H untested; X1/P1/A1 and
+             unknown models blocked. AUX-only blocked (main only). */
+          var printerName = (data.nozzleInfo && data.nozzleInfo.printer) || "";
+          var modelUp = printerName.toUpperCase();
+          var compat = /X2D/.test(modelUp) ? "tested"
+            : (/P2S/.test(modelUp) || /H2[SDC]/.test(modelUp)) ? "untested"
+            : "blocked";
+          if (compat === "blocked" || (data.nozzleInfo &&
+              !data.nozzleInfo.dual && data.nozzleInfo.singleNozzle === 1)){
+            /* Discard any previously loaded file so no download of
+               the old file remains possible after a blocked load. */
+            lastFile = null; layers = []; nozzleInfo = null;
+            primeTowerInfo = null; summary = null; cleanings = [];
+            source = null;
+            $("fileinfo").classList.remove("show");
+            $("drop").classList.remove("loaded");
+            $("results").hidden = true; $("empty").hidden = false;
+            if (compat === "blocked")
+              throw i18nError(printerName ? "errUnsupportedPrinter"
+                                           : "errUnknownPrinter",
+                              { printer: printerName });
+            throw i18nError("errAuxOnly");
+          }
+          if (compat === "untested"){
+            data.warnings = (data.warnings || []).concat([
+              { key: "warnUntestedPrinter", params: { printer: printerName } }]);
+          }
           bytes = parsed3mf.gcodeBytes;
           var plateNote = parsed3mf.entryName;
           source = "gcode";
